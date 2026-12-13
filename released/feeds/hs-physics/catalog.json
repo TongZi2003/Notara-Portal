@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "notara-catalog/v1",
+  "id": "notara-hs-physics-feed",
+  "label": "高中物理压轴应试代码微课源",
+  "author": "Notara 官方公开教研站",
+  "description": "用离线交互图研究放缩圆、旋转圆与有界磁场的临界条件。",
+  "items": [
+    {
+      "id": "exam-video-magnetic-dynamic-circle",
+      "version": "1.2.0",
+      "subjectKey": "hs-physics-magnetic",
+      "entryPath": "00-课程.md",
+      "title": "有界磁场动态圆：追踪圆心与第一次碰界",
+      "description": "在课堂对话里拖动半径或入射角，对照圆心、轨道和右界亮带，用自己的话解释相切和穿出有什么不同。",
+      "subject": "高中物理 · 放缩圆与旋转圆",
+      "stage": "高中",
+      "prerequisites": [
+        "左手定则判断洛伦兹力方向、圆周运动向心力公式 qvB = mv²/R"
+      ],
+      "chapters": [
+        "固定方向，变速率",
+        "固定速率，变方向"
+      ],
+      "tags": [
+        "交互理解图",
+        "高中物理",
+        "磁场动态圆",
+        "边界"
+      ],
+      "recommendedClub": {
+        "defaultTeacherKey": "teacher-demon",
+        "defaultCompanionPreset": "companion-deepseek"
+      },
+      "packMode": "full",
+      "accessTier": "free",
+      "creditCost": 0,
+      "priceCny": 0,
+      "requiresAccount": false,
+      "updatedAt": "2026-12-03",
+      "updateCadence": "高中物理交互理解图",
+      "changelog": [
+        {
+          "version": "1.2.0",
+          "date": "2026-12-03",
+          "tag": "独立本地课程",
+          "highlights": [
+            "以 00-课程.md 打开学习路线；再次下载会创建新学习集。"
+          ]
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-11-26",
+          "tag": "对话流内嵌交互图",
+          "highlights": [
+            "同一张画布切换两种模型，支持从导读直接定位初始参数。",
+            "区分首次接触与真正穿界；学生带着观察回到对话。"
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-11-19",
+          "tag": "首次发布",
+          "highlights": [
+            "发布放缩圆与旋转圆学习集。"
+          ]
+        }
+      ],
+      "markdownCount": 3,
+      "cardCount": 2,
+      "codeCount": 0,
+      "labCount": 1,
+      "bundleUrl": "../open-labs/bundles/exam-video-magnetic-dynamic-circle.1.2.0.notara-pack.json",
+      "bundleSha256": "9d5b8a0bbc8cdff4d843f03e18d062a087297a6c48ed8ba638ce8af3402dd21d",
+      "bundleBytes": 24054
+    }
+  ]
+}

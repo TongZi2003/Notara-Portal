@@ -23,8 +23,11 @@ import {
   showcaseScenes,
 } from './library.mjs';
 import { mark, showcaseFigure } from './plates.mjs';
-import { buildStaticOpenFeeds, OPEN_LABS_FEED_URL, OPEN_LABS_PACK_DEFS } from './open-feeds.mjs';
+import { notaraFaviconHref } from './brand-mark.mjs';
+import { copyReleasedCourses } from './open-feeds.mjs';
 import { generateParchmentPngBuffer } from './texture.mjs';
+
+if (process.argv.length > 2) throw new Error('门户构建不接收命令行参数。');
 
 const require = createRequire(import.meta.url);
 const rootDir = dirname(fileURLToPath(import.meta.url));
@@ -33,15 +36,15 @@ const vendorAssetsDir = join(rootDir, 'vendor-assets');
 const isStandalone = existsSync(vendorAssetsDir);
 const distDir = join(rootDir, 'dist');
 
-const WIN_INSTALLER_SIZE_LABEL = '约 502 MB';
+const WIN_INSTALLER_SIZE_LABEL = '约 451 MB';
 const WIN_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.14/Notara-PersonalAgent-0.1.0-preview.14-x64-Setup.exe';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.16/Notara-PersonalAgent-0.1.0-preview.16-x64-Setup.exe';
 const DESKTOP_RELEASE_PAGE_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.14';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.16';
 const DESKTOP_ISSUES_URL = 'https://github.com/TongZi2003/Notara-Desktop-Releases/issues';
-const MAC_INSTALLER_SIZE_LABEL = '约 411 MB';
+const MAC_INSTALLER_SIZE_LABEL = '约 372 MB';
 const MAC_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.14/Notara-PersonalAgent-0.1.0-preview.14-arm64.dmg';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.16/Notara-PersonalAgent-0.1.0-preview.16-arm64.dmg';
 
 function pageShell({ title, description, currentPath, body, appPage = false }) {
   const isFeatures = currentPath === '/features/' || currentPath.startsWith('/features');
@@ -58,9 +61,9 @@ function pageShell({ title, description, currentPath, body, appPage = false }) {
             <span>Notara</span>
           </a>
           <nav class="nav" aria-label="主导航">
-            <a class="nav-hide-sm" href="/#workbench">核心功能</a>
-            <a class="nav-hide-sm" href="/#pedagogy-problems">解决痛点</a>
-            <a class="nav-hide-sm" href="/#sets">公开课程包</a>
+            <a class="nav-hide-sm" href="/#s-files">知识图谱</a>
+            <a class="nav-hide-sm" href="/#s-flow">智能体框架</a>
+            <a class="nav-hide-sm" href="/#s-class">学习模式</a>
             <a href="/features/" ${isFeatures ? 'aria-current="page"' : ''}>功能说明</a>
             <a href="/library/" ${isLibrary ? 'aria-current="page"' : ''}>资源市集</a>
             <a href="/letters/" ${isLetters ? 'aria-current="page"' : ''}>公开信</a>
@@ -96,7 +99,7 @@ function pageShell({ title, description, currentPath, body, appPage = false }) {
   <meta property="og:type" content="website">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2326211c' stroke-width='1.5'%3E%3Crect x='2.5' y='3' width='15' height='14' rx='2'/%3E%3Cline x1='10' y1='3' x2='10' y2='17' stroke-dasharray='2 1.6'/%3E%3C/svg%3E">
+  <link rel="icon" href="${notaraFaviconHref}">
   <link rel="stylesheet" href="/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/pa-themes.css">
   <link rel="stylesheet" href="/portal.css">
@@ -418,7 +421,14 @@ function renderHome() {
   });
 }
 
-function renderLibraryPage(currentPath = '/library/') {
+function renderLibraryPage(currentPath, courses) {
+  const downloads = `<section class="wrap public-editions" aria-label="可下载的学习集">
+    <h2>可下载的学习集</h2>
+    ${courses.map(p=>`<article><div><h3>${esc(p.title)}</h3>
+      <p>v${esc(p.version)}${p.cardCount?' · '+p.cardCount+' 张知识卡':''}</p>
+      ${p.prerequisites.length?`<p>先修：${esc(p.prerequisites.join('；'))}</p>`:''}</div>
+      <a class="btn-quiet" href="/feeds/open-labs/${esc(p.bundleUrl.slice(2))}" aria-label="下载《${esc(p.title)}》" download>下载课程包 ↓</a></article>`).join('')}
+  </section>`;
   const body = `
     <div class="app-showcase-topbar">
       <div class="app-showcase-topbar-inner">
@@ -433,6 +443,7 @@ function renderLibraryPage(currentPath = '/library/') {
         </div>
       </div>
     </div>
+    ${downloads}
     <div class="pa-app-window pa-app-window--page">
       ${renderHubOverviewShell({ learningSets, embedMode: false, primaryHeadingTag: 'h1' })}
     </div>
@@ -615,10 +626,10 @@ function renderGuide(currentPath = '/guide/') {
   const body = `
     <div class="wrap">
       <header class="page-header">
-        <p class="section-rubric">Beta 4 桌面版下载与上手指南</p>
+        <p class="section-rubric">Beta 6 桌面版下载与上手指南</p>
         <h1>将课本、讲义与错题放进本地电脑，搭建长期连贯的自习空间。</h1>
         <p>
-          当前版本为公开测试版（Beta 4 · v0.1.0-preview.14）。安装后无需注册账号，在本地填入你自己的模型 API 密钥或已有模型订阅即可开始使用；你可以先体验随包内置的公开学科学习集，也可以直接拖入学校的 PDF 讲义、试卷和随堂笔记进行整理。
+          当前版本为公开测试版（Beta 6 · v0.1.0-preview.16）。安装后无需注册账号，在本地填入你自己的模型 API 密钥或已有模型订阅即可开始使用；也可以直接注册 Notara 账号领取新手积分，在课程广场试读与下载公开学科学习集，或直接拖入学校的 PDF 讲义、试卷和随堂笔记进行整理。
         </p>
         <div style="margin-top:16px;">
           <a class="btn-quiet" href="/features/">先看图文功能与上手说明 →</a>
@@ -628,16 +639,16 @@ function renderGuide(currentPath = '/guide/') {
       <section id="download">
         <div class="download-grid">
           <div class="download-card download-card--featured">
-            <span class="download-card-tag">Windows · 10 / 11 (64-bit) · Beta 4 开放下载</span>
+            <span class="download-card-tag">Windows · 10 / 11 (64-bit) · Beta 6 开放下载</span>
             <h2>Notara 桌面端 for Windows</h2>
-            <p>支持 Windows 10 / 11（64 位）。升级前先退出 Notara，沿用原安装位置和 Windows 默认临时目录；学习集不用搬动。覆盖安装会先卸载旧程序，请等安装结束再打开。</p>
+            <p>支持 Windows 10 / 11（64 位）。升级前先退出 Notara，沿用原安装位置和 Windows 默认临时目录；学习集不用搬动。覆盖安装可能需要十余分钟。</p>
             <div class="download-card-actions">
               <a class="btn-primary" href="${WIN_INSTALLER_URL}" rel="noopener" data-download-win>下载 Windows 版（${WIN_INSTALLER_SIZE_LABEL}）</a>
             </div>
           </div>
 
           <div class="download-card download-card--featured">
-            <span class="download-card-tag">macOS · Apple Silicon · Beta 4 开放下载</span>
+            <span class="download-card-tag">macOS · Apple Silicon · Beta 6 开放下载</span>
             <h2>Notara 桌面端 for macOS</h2>
             <p>支持 macOS 13 及以上（Apple 芯片）。内置全套看卷渲染与离线字体；暂时使用 Intel Mac 或还没准备下载的同学，可先免登录体验 <a href="/first-lesson/" style="color:var(--umber-deep);text-decoration:underline;">1:1 在线实景课堂</a>。</p>
             <div class="download-card-actions">
@@ -648,21 +659,21 @@ function renderGuide(currentPath = '/guide/') {
 
         <div class="install-notes-sheet" style="margin-bottom:24px;">
           <div class="install-notes-head">
-            <h3>Beta 4（v0.1.0-preview.14）新变化一览</h3>
+            <h3>Beta 6（v0.1.0-preview.16）新变化一览</h3>
             <a class="btn-quiet" href="${DESKTOP_RELEASE_PAGE_URL}" target="_blank" rel="noopener">完整发布说明 ↗</a>
           </div>
           <div class="install-notes-grid">
             <div class="install-note-item">
-              <h4>读不懂的地方，按 M 记下来</h4>
-              <p>PDF、视频、图片、SVG 图示、HTML 交互图、Markdown 讲义和卡片，都能就地批注。把批注放进聊天条，写好问题再发；也可以攒几处一起问。</p>
+              <h4>「国誉作业本」主题与互动答题卡</h4>
+              <p>新增淡蓝点线活页主题与双栏线圈书脊；考察课支持页面内互动答题、粘贴题图、离线所见即所得公式编辑与矢量鼠标手写草稿板。</p>
             </div>
             <div class="install-note-item">
-              <h4>从卡片跳回视频原处</h4>
-              <p>看本地视频时，点同名字幕里的句子可以跳到对应时间。点卡片里的视频引用，也能回到记下这一步的片段。</p>
+              <h4>打开直达书房，开放注册领积分</h4>
+              <p>启动默认进入「我的书房」，总管可直接新建学科学习集并套用 7 套学科指引模板；支持免登录使用，也可开放注册领取新手积分或用兑换码在课程广场下载公开学习集。</p>
             </div>
             <div class="install-note-item">
-              <h4>按眼下要做的事选模式</h4>
-              <p>在学习集首页选伴读、拆书或调整路线，在专题课堂围绕一道题深入讨论，也能在书房安排几门课。不选模式，照常提问。</p>
+              <h4>默认温和主讲、折叠来信与画布缩略图</h4>
+              <p>新建学习集默认由温和耐心的「澄乃姐姐」主讲；跨对话与子任务来信默认单行折叠，白板文件支持缩略脑图预览与原定位直达。</p>
             </div>
           </div>
         </div>
@@ -670,7 +681,7 @@ function renderGuide(currentPath = '/guide/') {
         <div class="install-notes-sheet">
           <div class="install-notes-head">
             <h3>安装放行、接模型与省钱配置说明</h3>
-            <span>面向 Beta 4 免注册自带模型用户（macOS Apple Silicon / Windows 64 位）</span>
+            <span>面向 Beta 6 用户（macOS Apple Silicon / Windows 64 位）</span>
           </div>
           <div class="install-notes-grid">
             <div class="install-note-item">
@@ -679,7 +690,7 @@ function renderGuide(currentPath = '/guide/') {
             </div>
             <div class="install-note-item">
               <h4>2. 怎么搭配模型更省钱又够用</h4>
-              <p>目前官方账号服务仍在建设中，安装后可在引导页填入你自己的 API 密钥（支持 DeepSeek、Claude、OpenAI、Gemini 等）或已有模型订阅。日常建议让讲课老师使用主力推理模型，把后台负责拆分 PDF 与分片建卡的工作员设为价格更低、带「视觉」标识的多模态模型，能省下大半整理开销。</p>
+              <p>免注册即可离线使用，安装后可在设置中填入你自己的 API 密钥（支持 DeepSeek、Claude、OpenAI、Gemini 等）或已有模型订阅；也可直接注册 Notara 账号领取新手积分或使用兑换码下载课程广场学习集。日常建议让讲课老师使用主力推理模型，把后台拆分 PDF 与分片建卡的工作员设为价格更低、带「视觉」标识的多模态模型，能省下大半整理开销。</p>
             </div>
             <div class="install-note-item">
               <h4>3. 遇到异常或报错如何导出脱敏诊断</h4>
@@ -734,7 +745,7 @@ function renderFeaturesPage() {
   const body = `
     <div class="wrap">
       <header class="page-header">
-        <p class="section-rubric">功能与使用说明 · Beta 4</p>
+        <p class="section-rubric">功能与使用说明 · Beta 6</p>
         <h1>Notara 桌面端功能与日常使用指南。</h1>
         <p>
           结合桌面端实景截图，逐项说明「个人学习助手」平时如何替你整理资料、安排互动课堂与跟踪复习进度。无论是初次上手配置，还是查看具体功能的操作方式，都可以在下方按章节直接查阅。
@@ -903,7 +914,7 @@ function renderFeaturesPage() {
           <p>下载对应系统的安装包后五分钟内即可完成模型配置开始使用；如果暂时不便安装，也可以先免登录打开网页端 1:1 实景课堂体验完整交互。</p>
         </div>
         <div class="feature-cta-actions">
-          <a class="btn-primary" href="/guide/#download">前往下载 Beta 4 安装包</a>
+          <a class="btn-primary" href="/guide/#download">前往下载 Beta 6 安装包</a>
           <a class="btn-quiet" href="/first-lesson/">免登录试一课实景课堂 →</a>
         </div>
       </section>
@@ -912,33 +923,40 @@ function renderFeaturesPage() {
 
   return pageShell({
     title: '功能与使用说明 · Notara',
-    description: '围绕个人学习助手、互动课堂与智能笔记本的 Notara Beta 4 桌面端图文使用指南：资料合并、分步讲解、动态微课、交互白板、间隔复习课与日常六大问题对照。',
+    description: '围绕个人学习助手、互动课堂与智能笔记本的 Notara Beta 6 桌面端图文使用指南：资料合并、分步讲解、动态微课、交互白板、间隔复习课与日常六大问题对照。',
     currentPath: '/features/',
     body,
   });
 }
 
-function renderCodeVideoPage(catalogItems = []) {
-  const itemsHtml = OPEN_LABS_PACK_DEFS.map((def, idx) => {
-    const meta = catalogItems.find((c) => c.id === def.id);
-    const kb = meta ? `${Math.max(1, Math.round(meta.bundleBytes / 1024))} KB` : '~24 KB';
+const releasedDemoSlugs = {
+  'exam-video-magnetic-dynamic-circle': 'magnetic-dynamic-circle',
+  'code-video-secant-to-tangent': 'secant-to-tangent',
+  'code-video-eigen-geometry': 'eigen-geometry',
+  'code-video-elementary-functions': 'elementary-functions',
+  'hs-math-functions-mastery': 'hs-math-functions-mastery',
+};
+
+function renderCodeVideoPage(catalogItems) {
+  const itemsHtml = catalogItems.filter((item) => Object.hasOwn(releasedDemoSlugs, item.id)).map((meta, idx) => {
+    const kb = `${Math.max(1, Math.round(meta.bundleBytes / 1024))} KB`;
     return `<section class="chapter" style="padding-top:${idx === 0 ? '24px' : '44px'};border-top:${idx === 0 ? '0' : '1px solid var(--rule)'};">
       <div class="chapter-head chapter-head--wide" style="margin-bottom:20px;">
-        <p class="section-rubric">代码视频样板 0${idx + 1} · ${esc(def.subject)}</p>
-        <h2>${esc(def.title)}</h2>
-        <p>${esc(def.description)}</p>
+        <p class="section-rubric">代码视频样板 0${idx + 1} · ${esc(meta.subject)}</p>
+        <h2>${esc(meta.title)}</h2>
+        <p>${esc(meta.description)}</p>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-muted);">
-          <span>整包大小（含导读 + 双卡 + 白板 + 动画脚本）：<strong>${esc(kb)}</strong></span>
+          <span>课程包：<strong>${esc(kb)}</strong></span>
           <span>·</span>
-          <a href="/feeds/open-labs/bundles/${esc(def.id)}.notara-pack.json" style="color:var(--accent);text-decoration:underline;">查看课程包原始文件 ↗</a>
+          <a href="/feeds/open-labs/${esc(meta.bundleUrl.slice(2))}" style="color:var(--accent);text-decoration:underline;">查看课程包原始文件 ↗</a>
         </div>
       </div>
       <div style="border:1px solid rgba(92,76,58,0.22);border-radius:8px;overflow:hidden;background:#f6f1e6;box-shadow:0 8px 26px rgba(44,39,34,0.06);">
         <iframe
-          src="/code-video/demos/${esc(def.demoSlug)}.html"
-          title="${esc(def.title)}"
+          src="/code-video/demos/${releasedDemoSlugs[meta.id]}.html"
+          title="${esc(meta.title)}"
           sandbox="allow-scripts"
-          style="display:block;width:100%;height:${Number(def.demoHeight) || 472}px;border:0;background:#f6f1e6;"
+          style="display:block;width:100%;height:472px;border:0;background:#f6f1e6;"
           loading="eager"
         ></iframe>
       </div>
@@ -951,12 +969,12 @@ function renderCodeVideoPage(catalogItems = []) {
         <p class="section-rubric">公开免费微课源 · 可动手调参的代码视频</p>
         <h1>你看得到动态变化、AI 也看得清你操作的<span class="nowrap">互动微课。</span></h1>
         <p>
-          传统录播网课是录死的一段视频：看课时没法自己动手改条件试一试，按下暂停问 AI 时，对方也看不到画面此刻停在什么状态；普通对话框里挂的小插件同样往往与聊天脱节。下面这几节公开微课直接用代码实时画出每一帧动画：看课时你可以随时暂停、亲手拖动滑块改数值，直观看到图形和临界点怎么变；你在哪一帧停住、把参数调成了多少，桌面书房里的老师在后台都能直接看懂，不用截图打字解释就能顺着当前画面给你讲明白。已安装 Notara 桌面端的同学，可将下方公开订阅地址粘贴到「私人书房 → 资料源」免费导入，后续更新不会覆盖原有的个人笔记。
+          传统录播网课是录死的一段视频：看课时没法自己动手改条件试一试，按下暂停问 AI 时，对方也看不到画面此刻停在什么状态；普通对话框里挂的小插件同样往往与聊天脱节。下面这几节公开微课直接用代码实时画出每一帧动画：看课时你可以随时暂停、亲手拖动滑块改数值，直观看到图形和临界点怎么变；你在哪一帧停住、把参数调成了多少，桌面书房里的老师在后台都能直接看懂，不用截图打字解释就能顺着当前画面给你讲明白。已安装 Notara 桌面端的同学，可在「我的书房」浏览随包内置课程、在课程目录按需点击「刷新外部源」拉取已启用的公开微课源，或在新建学习集时直接导入本地课程包（<code>.notara-pack.zip</code> / <code>.notara-pack.json</code>）；后续增量合入不会覆盖原有的个人笔记与复习记录。
         </p>
         <div style="margin-top:18px;padding:12px 16px;border-radius:10px;border:1px solid var(--rule-strong);background:var(--paper-sheet);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div style="min-width:0;font-size:13px;">
-            <strong style="display:block;margin-bottom:3px;color:var(--ink);">免费公开订阅地址（复制进桌面端即可使用）：</strong>
-            <code style="word-break:break-all;color:var(--accent);">${esc(OPEN_LABS_FEED_URL)}</code>
+            <strong style="display:block;margin-bottom:3px;color:var(--ink);">桌面端获取方式（当前内测路径）：</strong>
+            <span style="color:var(--ink-secondary);line-height:1.6;">在「我的书房」直接浏览内置课程或点击「刷新外部源」按需拉取已启用外部源；也可通过「新建学习集 → 导入本地课程包」加载本地 <code>.zip</code> / <code>.notara-pack.json</code>。</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a class="btn-quiet" href="/feeds/open-labs/catalog.json">查看课程目录清单 ↗</a>
@@ -971,7 +989,7 @@ function renderCodeVideoPage(catalogItems = []) {
 
   return pageShell({
     title: 'AI 看得懂每一帧的互动代码微课 · Notara',
-    description: '在线体验用代码实时绘制、随时可暂停拖滑块改参数且 AI 老师看得懂每一帧状态的互动微课，并可免费订阅导入 Notara 桌面书房。',
+    description: '在线体验用代码实时绘制、随时可暂停拖滑块改参数且 AI 老师看得懂每一帧状态的互动微课，并可在 Notara 桌面书房按需刷新外部源或导入本地课程包。',
     currentPath: '/code-video/',
     body,
   });
@@ -1040,7 +1058,7 @@ async function writeRoute(relPath, html) {
 await rm(distDir, { recursive: true, force: true });
 await mkdir(distDir, { recursive: true });
 
-// 1. Copy & scope real Personal Agent `themes.css` + genuine `Notara WenKai` font
+// 1. Copy & scope Clean Shell v2 `tokens.css` (plus replica layout rules) + genuine bundled fonts
 if (isStandalone) {
   await writeFile(
     join(distDir, 'pa-themes.css'),
@@ -1048,19 +1066,47 @@ if (isStandalone) {
     'utf8'
   );
 } else {
-  const rawPaThemes = await readFile(
-    join(repoRoot, 'notara-core/plugins/personal-agent/src/themes.css'),
-    'utf8'
-  );
-  const scopedPaThemes = rawPaThemes
-    .replace(/html,\s*body,\s*#root\s*\{/, '.pa-fullscreen-app-lock {')
-    .replaceAll('/notara/personal-agent/fonts/wenkai.woff2', '/assets/fonts/wenkai.woff2');
+  const rawV2Tokens = (await Promise.all(['fonts.css','tokens.css'].map(file=>
+    readFile(join(repoRoot,'notara-core/plugins/client-kit/src/styles',file),'utf8')))).join('\n');
+  const replicaLayoutFiles = [
+    '02-shell-and-rail.css',
+    '03-chat-and-composer.css',
+    '04-workbench-and-docs.css',
+    '05-hub-and-stats.css',
+    '06-modals-and-settings.css',
+  ];
+  const rawReplicaLayout = (
+    await Promise.all(
+      replicaLayoutFiles.map((file) =>
+        readFile(join(rootDir, 'replica-styles', file), 'utf8')
+      )
+    )
+  ).join('\n');
+  const v2PortalBridge = `
+:root, :root[data-appearance] {
+  --pa-primary-fill: var(--primary-bg);
+  --pa-primary-ink: var(--primary-ink);
+  --pa-shadow-card: var(--shadow-card);
+  --pa-shadow-sheet: var(--shadow-card);
+  --pa-shadow-popover: var(--shadow-pop);
+  --pa-shadow-composer: var(--shadow-card);
+  --pa-bg-user-bubble: var(--bg-subtle);
+  --pa-bg-companion: var(--bg-subtle);
+}
+`;
+  const scopedPaThemes = `${rawV2Tokens}\n${v2PortalBridge}\n${rawReplicaLayout}`
+    .replace(/html,\s*body,\s*#root\s*\{/g, '.pa-fullscreen-app-lock {')
+    .replaceAll('/notara/personal-agent/fonts/wenkai.woff2', '/assets/fonts/wenkai.woff2')
+    .replaceAll('../assets/fonts/', '/assets/fonts/');
   await writeFile(join(distDir, 'pa-themes.css'), scopedPaThemes, 'utf8');
 }
 
 const fontSrcDir = isStandalone
   ? join(vendorAssetsDir, 'fonts')
   : join(repoRoot, 'packages/vault-core/assets');
+const variableFontSrcDir = isStandalone
+  ? join(vendorAssetsDir, 'fonts')
+  : join(repoRoot, 'notara-core/plugins/client-kit/src/assets/fonts');
 await mkdir(join(distDir, 'assets/fonts'), { recursive: true });
 await writeFile(
   join(distDir, 'assets/fonts/wenkai.woff2'),
@@ -1070,6 +1116,12 @@ await writeFile(
   join(distDir, 'assets/fonts/wenkai-license.txt'),
   await readFile(join(fontSrcDir, 'wenkai-license.txt'))
 );
+for (const varFont of ['InterVariable.woff2', 'NewsreaderVariable.woff2', 'JetBrainsMonoVariable.woff2', 'SOURCES.md']) {
+  await writeFile(
+    join(distDir, 'assets/fonts', varFont),
+    await readFile(join(variableFontSrcDir, varFont))
+  );
+}
 
 // 2. Copy real KaTeX CSS & woff2 fonts so math renders identically offline/self-hosted
 const katexDist = join(dirname(require.resolve('katex/package.json')), 'dist');
@@ -1091,7 +1143,7 @@ for (const fontFile of await readdir(join(katexDist, 'fonts'))) {
 // 3. Copy real pixel-avatar PNGs
 const avatarSrcDir = isStandalone
   ? join(vendorAssetsDir, 'pixel-avatars')
-  : join(repoRoot, 'notara-core/plugins/personal-agent/src/assets/pixel-avatars');
+  : join(repoRoot, 'notara-core/plugins/client-kit/src/assets/pixel-avatars');
 await mkdir(join(distDir, 'assets/pixel-avatars'), { recursive: true });
 for (const png of await readdir(avatarSrcDir)) {
   if (png.endsWith('.png')) {
@@ -1111,21 +1163,40 @@ for (const imgFile of await readdir(featuresMediaSrcDir)) {
   }
 }
 
+// 3c. Copy real Notara Desktop Retina WebP screens & live interactive LibraryViews frame for v2 homepage
+const screensSrcDir = join(rootDir, 'screens');
+await mkdir(join(distDir, 'screens'), { recursive: true });
+for (const imgFile of await readdir(screensSrcDir)) {
+  if (imgFile.endsWith('.webp')) {
+    await writeFile(join(distDir, 'screens', imgFile), await readFile(join(screensSrcDir, imgFile)));
+  }
+}
+await writeFile(
+  join(distDir, 'real-library-frame.html'),
+  await readFile(join(rootDir, 'real-library-frame.html'), 'utf8'),
+  'utf8'
+);
+
 // 4. Generate seamless 640x640 Retina raking-light parchment relief texture (#ece7dc base)
 await writeFile(join(distDir, 'assets/parchment-tile.png'), generateParchmentPngBuffer(640));
 
-// 4b. Build real static Open Market Feeds (`/feeds/open-labs/catalog.json` + `.notara-pack.json` + interactive code-video demos)
-const { catalogItems: openFeedItems } = await buildStaticOpenFeeds({ rootDir, distDir });
+const openFeedItems = await copyReleasedCourses(distDir);
 
 // 5. Write portal CSS, study JS & all static HTML routes
+const homeV2Html = (await readFile(join(rootDir, 'home-v2.html'), 'utf8'))
+  .replaceAll('__MAC_INSTALLER_URL__', MAC_INSTALLER_URL)
+  .replaceAll('__WIN_INSTALLER_URL__', WIN_INSTALLER_URL)
+  .replaceAll('__MAC_INSTALLER_SIZE_LABEL__', MAC_INSTALLER_SIZE_LABEL)
+  .replaceAll('__WIN_INSTALLER_SIZE_LABEL__', WIN_INSTALLER_SIZE_LABEL)
+  .replaceAll('__DESKTOP_RELEASE_PAGE_URL__', DESKTOP_RELEASE_PAGE_URL);
 await writeFile(join(distDir, 'portal.css'), await readFile(join(rootDir, 'portal.css'), 'utf8'), 'utf8');
 await writeFile(join(distDir, 'study.mjs'), await readFile(join(rootDir, 'study.mjs'), 'utf8'), 'utf8');
-await writeFile(join(distDir, 'index.html'), renderHome(), 'utf8');
+await writeFile(join(distDir, 'index.html'), homeV2Html, 'utf8');
 await writeFile(join(distDir, '404.html'), render404Page(), 'utf8');
 
 await writeRoute('features', renderFeaturesPage());
-await writeRoute('library', renderLibraryPage('/library/'));
-await writeRoute('resources', renderLibraryPage('/resources/'));
+await writeRoute('library', renderLibraryPage('/library/', openFeedItems));
+await writeRoute('resources', renderLibraryPage('/resources/', openFeedItems));
 await writeRoute('letters', renderLettersPage());
 await writeRoute('guide', renderGuide('/guide/'));
 await writeRoute('install', renderGuide('/install/'));

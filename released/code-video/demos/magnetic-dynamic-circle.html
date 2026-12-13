@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>磁场动态圆</title>
+<style>
+:root{color-scheme:light;--paper:var(--pa-bg-surface,#fcfaf6);--wash:var(--pa-bg-subtle,#f4f0e8);--ink:var(--pa-ink,#322f2b);--muted:var(--pa-ink-secondary,#675f56);--hair:var(--pa-border-strong,#d7d1c7);--orbit:#aa4e31;--field:#486789;--soft:#94a2b6}
+[data-appearance=obsidian]{color-scheme:dark;--orbit:#edac86;--field:#a7bbd8;--soft:#718099}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font:13px/1.4 var(--pa-font-sans,system-ui,sans-serif)}
+main{width:100%;max-width:1100px;margin:auto;padding:10px 12px 8px}
+header,footer,.modes,.readout,.anchors,label{display:flex;align-items:center}header{justify-content:space-between;gap:8px;flex-wrap:wrap}
+button,input{font:inherit}button{cursor:pointer;color:inherit;background:transparent;border:0}button:focus-visible,input:focus-visible{outline:2px solid var(--field);outline-offset:2px}
+.modes{background:var(--wash);border:1px solid var(--hair);padding:2px;border-radius:7px;gap:1px}
+.modes button{padding:4px 8px;border-radius:4px;font-size:12px;white-space:nowrap}.modes [aria-pressed=true]{background:var(--paper);box-shadow:0 1px 3px #0002;font-weight:650}
+.readout{font:11px/1.4 var(--pa-font-mono,ui-monospace,monospace);color:var(--muted);gap:6px;font-variant-numeric:tabular-nums}.position{color:var(--orbit)}
+figure{margin:8px 0 6px;border-block:1px solid var(--hair)}canvas{display:block;width:100%;height:clamp(218px,38vw,340px)}
+footer{gap:12px;flex-wrap:wrap}.control{display:grid;gap:2px;flex:1 1 76px;min-width:66px}.control label{justify-content:space-between;gap:4px}.control input{width:100%;margin:1px 0;accent-color:var(--orbit)}
+.anchors{gap:5px}.anchors button{padding:1px 0;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px;font-size:11px;line-height:1.4}
+#play{border:1px solid var(--hair);border-radius:5px;padding:5px 8px;white-space:nowrap}.options{display:grid;gap:3px;color:var(--muted);font-size:12px}.options label{gap:4px;cursor:pointer}.options input{margin:0;accent-color:var(--field)}
+@media(max-width:520px){main{padding:7px}footer{gap:8px}.modes button{padding:4px 5px}.readout{gap:3px}.anchors{gap:4px}.options{font-size:11px}}
+</style></head><body><main>
+<header><div class="modes" role="group" aria-label="轨道模型"><button id="scale" aria-pressed="true">放缩圆 · 变速率</button><button id="rotate" aria-pressed="false">旋转圆 · 变方向</button></div>
+<div class="readout"><output id="reading"></output><span>·</span><output class="position" id="position"></output></div></header>
+<figure><canvas id="plot" role="img" aria-label="有界磁场中的粒子轨道" aria-describedby="reading position">轨道的位置见上方读数。</canvas></figure>
+<footer><button id="play" aria-pressed="false">演示</button>
+<div class="control"><label for="radius">半径 R/d</label><input id="radius" type="range" min="0.25" max="1.5" step="0.01">
+<div class="anchors"><button id="half">0.50d</button><button id="critical">临界</button></div></div>
+<div class="control"><label for="angle">入射角 α</label><input id="angle" type="range" min="-90" max="90" step="1"><div class="anchors" id="angle-anchors"></div></div>
+<div class="options"><label><input id="guides" type="checkbox" checked>几何辅助线</label><label><input id="band" type="checkbox" checked>右界亮带</label></div></footer>
+</main><script>
+'use strict';
+const $ = id => document.getElementById(id), rad = Math.PI/180, eps = 1e-12;
+const clamp = (n,a,b) => Math.max(a,Math.min(b,n));
+const valid = v => v != null && String(v).trim() !== '' && Number.isFinite(Number(v));
+function trajectory(R,alpha) {
+  const a=alpha*rad, sin=Math.sin(a), cos=Math.cos(a), cx=-R*sin, cy=R*cos;
+  const k=sin+1/R, outside=alpha===90, cross=!outside && k<1-eps, touch=!outside && Math.abs(k-1)<=eps;
+  const loop=alpha===-90 && !cross;
+  const end=outside?a:cross?Math.asin(clamp(k,-1,1)):Math.PI-a;
+  const point=b=>[cx+R*Math.sin(b),cy-R*Math.cos(b)];
+  return {a,cx,cy,k,cross,touch,end,point,band:R>=.5?Math.sqrt(2*R-1):null,
+    position:outside?'未进入磁场':touch?'临界相切右界':cross?'穿出右界':loop?'沿圆周运动':'折返左界'};
+}
+const saved={scale:{R:.5,alpha:-30},rotate:{R:.75,alpha:-30}};
+let mode='scale', guides=true, band=true, phase=0, running=false, prev=0, frame=0;
+const state=()=>saved[mode], geom=()=>trajectory(state().R,state().alpha);
+const degree=n=>Number(n.toFixed(2))+'°', radius=n=>n.toFixed(2)+'d';
+function rc(){return 1/(1-Math.sin(state().alpha*rad))}
+function apply(p={}){
+  if(p.mode==='scale'||p.mode==='rotate')mode=p.mode;
+  if(valid(p.R))state().R=clamp(+p.R,.25,1.5);
+  if(valid(p.alpha))state().alpha=clamp(+p.alpha,-90,90);
+  if(p.guides!=null)guides=![false,'false',0,'0'].includes(p.guides);
+  if(p.band!=null)band=![false,'false',0,'0'].includes(p.band);
+  phase=0; update(true);
+}
+function update(immediate=false){
+  const {R,alpha}=state(), g=geom(), r=radius(R), angle=degree(alpha), model=mode==='scale'?'放缩圆':'旋转圆';
+  $('reading').textContent='R = '+r+' · α = '+angle.replace('-','−'); $('position').textContent=g.position;
+  $('scale').setAttribute('aria-pressed',mode==='scale'); $('rotate').setAttribute('aria-pressed',mode==='rotate');
+  $('radius').value=R; $('angle').value=alpha; $('guides').checked=guides; $('band').checked=band;
+  $('radius').setAttribute('aria-valuetext',g.touch?'临界半径，约 '+r:r);
+  $('angle').setAttribute('aria-valuetext',angle);
+  const c=rc(); $('critical').disabled=mode==='scale'?c>1.5:R<.5;
+  const anchors=mode==='rotate'?$('angle-anchors'):$('half').parentElement;
+  if($('critical').parentElement!==anchors)anchors.appendChild($('critical'));
+  $('critical').textContent=mode==='rotate'?'相切角':c<=1.5?'≈'+radius(c)+' 临界':'临界超量程';
+  $('band').disabled=mode!=='rotate'; $('play').textContent=running?'暂停':'演示'; $('play').setAttribute('aria-pressed',running);
+  draw();
+}
+const canvas=$('plot'), ctx=canvas.getContext('2d');
+function draw(){
+  const {R,alpha}=state(), g=geom(), {cx,cy,point}=g;
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const dpr=window.devicePixelRatio||1, bw=Math.round(w*dpr),bh=Math.round(h*dpr);
+  if(canvas.width!==bw||canvas.height!==bh){canvas.width=bw;canvas.height=bh}
+  ctx.setTransform(bw/w,0,0,bh/h,0,0);ctx.clearRect(0,0,w,h);
+  const style=getComputedStyle(canvas),tone=n=>style.getPropertyValue('--'+n).trim();
+  const ink=tone('ink'), muted=tone('muted'), orbit=tone('orbit'), field=tone('field');
+  const samples=Array.from({length:121},(_,i)=>point(g.a+(g.end-g.a)*i/120));
+  const Y=samples.map(p=>p[1]); const showBand=mode==='rotate'&&band&&g.band!==null;
+  // Fixed baseline per model; expand only when the physical arc would be clipped.
+  const minY=Math.min(-.46,...Y,showBand?-g.band:0),maxY=Math.max(1.27,cy,...Y,showBand?g.band:0);
+  const minX=Math.min(-.28,cx-.12),maxX=Math.max(1.28,cx+.12);
+  const s=Math.min((w-76)/(maxX-minX),(h-46)/(maxY-minY));
+  const ox=(w-s*(maxX-minX))/2-s*minX,oy=(h+s*(maxY+minY))/2;
+  const X=x=>ox+s*x,F=y=>oy-s*y;
+  function line(points,color,width=1,dash=[]){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(X(x),F(y)):ctx.moveTo(X(x),F(y)));ctx.stroke();ctx.setLineDash([])}
+  function dot(x,y,color,r=3,hollow=false){ctx.beginPath();ctx.arc(X(x),F(y),r,0,2*Math.PI);ctx.fillStyle=hollow?tone('paper'):color;ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.stroke()}
+  function label(t,x,y,color=ink){ctx.font='12px system-ui,sans-serif';const tx=clamp(x,4,w-ctx.measureText(t).width-4),ty=clamp(y,13,h-3);ctx.lineWidth=3;ctx.strokeStyle=tone('paper');ctx.strokeText(t,tx,ty);ctx.fillStyle=color;ctx.fillText(t,tx,ty)}
+  const low=(oy-h)/s,high=oy/s;
+  ctx.globalAlpha=.055;ctx.fillStyle=field;ctx.fillRect(X(0),0,s,h);ctx.globalAlpha=.3;ctx.strokeStyle=field;ctx.lineWidth=.9;ctx.beginPath();
+  for(let x=X(0)+11;x<X(1)-4;x+=22)for(let y=11;y<h;y+=22){ctx.moveTo(x-2,y-2);ctx.lineTo(x+2,y+2);ctx.moveTo(x-2,y+2);ctx.lineTo(x+2,y-2)}ctx.stroke();ctx.globalAlpha=1;
+  line([[0,low],[0,high]],field);line([[1,low],[1,high]],field);
+  label('B ⊗',X(0)+8,17,field);label('x = d',X(1)+6,h-8,muted);
+  function callout(text,x,y,direction,dy,color){
+    const start=X(x),yy=F(y), elbow=start+direction*18, tx=elbow+direction*12;
+    ctx.lineWidth=.85;ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(start,yy);ctx.lineTo(elbow,yy+dy);ctx.lineTo(tx,yy+dy);ctx.stroke();
+    ctx.font='12px system-ui,sans-serif';label(text,direction>0?tx+4:tx-4-ctx.measureText(text).width,yy+dy+3,color);
+  }
+  if(showBand){ctx.globalAlpha=.36;line([[1,-g.band],[1,g.band]],orbit,6);ctx.globalAlpha=1;dot(1,-g.band,orbit,3);dot(1,g.band,orbit,4,true)}
+  if(guides){
+    if(mode==='scale'){
+      for(const n of [.5,rc()]){if(n>1.55||Math.abs(n-R)<eps)continue;const z=trajectory(n,alpha);ctx.globalAlpha=.38;line(Array.from({length:85},(_,i)=>z.point(z.a+(z.end-z.a)*i/84)),field,1,[3,4]);ctx.globalAlpha=1}
+      line([[0,0],[-Math.sin(g.a)*1.6,Math.cos(g.a)*1.6]],field,1,[3,4]);
+    }else line(Array.from({length:73},(_,i)=>[R*Math.cos(i*Math.PI/72),R*Math.sin(i*Math.PI/72)]),field,1,[3,4]);
+    line([[0,cy],[cx,cy],[cx+R,cy]],field,1,[4,3]);line([[0,0],[cx,cy]],field,1,[3,4]);
+    if(Math.abs(cx)*s>18)label('R sin|α|',X(cx/2)-21,F(cy)+16,field);
+    label('R',X(cx+R/2),F(cy)-6,field);
+  }
+  line(samples,orbit,2.6);
+  if(g.touch){dot(1,cy,orbit,4,true);callout('擦过右界',1,cy,1,-12,orbit)}
+  else if(g.cross){const hit=point(g.end);callout('首次穿界',hit[0],hit[1],1,-10,orbit)}
+  if(showBand && g.band>.03)callout('最低接触点',1,-g.band,1,-12,muted);
+  const e=point(g.end);if(g.end>g.a)dot(e[0],e[1],orbit,3);
+  const dl=29/s,ax=dl*Math.cos(g.a),ay=dl*Math.sin(g.a);line([[0,0],[ax,ay]],ink,2);
+  line([[ax-7/s*Math.cos(g.a-.43),ay-7/s*Math.sin(g.a-.43)],[ax,ay],[ax-7/s*Math.cos(g.a+.43),ay-7/s*Math.sin(g.a+.43)]],ink,1.6);
+  dot(0,0,ink,2.6);label('O',X(0)-15,F(0)+15);label('v₀',X(ax)+4,F(ay)+7);
+  dot(cx,cy,field,3.3);
+  if(guides)callout('圆心 O′',cx,cy,-1,-17,field);else label('O′',X(cx)-16,F(cy)-7,field);
+  const p=point(g.a+(g.end-g.a)*phase);ctx.globalAlpha=.20;dot(...p,orbit,7);ctx.globalAlpha=1;dot(...p,orbit,3.4);
+}
+function animate(now){if(!running)return;phase=(phase+(prev?Math.min(now-prev,80):0)/3800)%1;prev=now;draw();frame=requestAnimationFrame(animate)}
+$('play').onclick=()=>{running=!running;prev=0;cancelAnimationFrame(frame);update(true);if(running)frame=requestAnimationFrame(animate)};
+for(const m of ['scale','rotate'])$(m).onclick=()=>apply({mode:m});
+$('radius').oninput=e=>{state().R=+e.target.value;phase=0;update()};
+$('angle').oninput=e=>{state().alpha=+e.target.value;phase=0;update()};
+$('half').onclick=()=>apply({R:.5});
+$('critical').onclick=()=>apply(mode==='scale'?{R:rc()}:{alpha:Math.asin(clamp(1-1/state().R,-1,1))/rad});
+$('guides').onchange=e=>apply({guides:e.target.checked});$('band').onchange=e=>apply({band:e.target.checked});
+apply(Object.fromEntries(new URLSearchParams(location.hash.slice(1))));
+new ResizeObserver(draw).observe(canvas);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-appearance']});
+</script></body></html>

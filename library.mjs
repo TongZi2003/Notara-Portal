@@ -98,7 +98,7 @@ export const showcaseScenes = [
     setTitle: '高等数学 · 极限与连续',
     roomTab: '极限尺度审稿',
     teacherName: '夜久导师',
-    teacherTag: '毒舌审稿',
+    teacherTag: '严谨思辨',
     avatarFile: 'teacher-demon.png',
     docPath: '03-无穷小等价与替换边界.md',
     docShort: '03-无穷小等价与替换边界',
@@ -113,7 +113,7 @@ export const showcaseScenes = [
     sourceNote: '节选自内置公开标杆集《高等数学 · 极限与连续》· 03-无穷小等价与替换边界.md',
     hintTitle: '把等价波浪号翻译成带佩亚诺余项的等号',
     hintMd:
-      '别用口诀猜！令 $\\sin x = x + o(x)$，直接代入两个分式的分子，看一阶主项 $x$ 有没有被抵消为零。',
+      '把 $\\sin x$ 写成 $x+o(x)$。对比两个分子，哪一个还能保留一阶项？',
     solutionMd:
       '写成 $\\alpha = \\beta + o(\\beta)$ 即可看穿本质：在 $(\\sin x + x)/x = (2x + o(x))/x \\to 2$ 中，一阶主项 $2x$ 未抵消，余项 $o(x)/x \\to 0$ 合法消去；而在 $(\\alpha - \\beta)/x^2$（其中 $\\alpha=x+x^2, \\beta=x$）中，一阶项 $x-x$ 恰好抵消，被粗暴扔掉的二阶项 $x^2$ 才是决定极限等于 $1$ 的唯一主部。',
     relatedChip: '07-例题-根式差的极限',
@@ -121,7 +121,7 @@ export const showcaseScenes = [
       {
         q: '若两个无穷小之比的极限不等于 $-1$，相加时是不是就一定不会抵消一阶主项？',
         reply:
-          '总算问到点子上了。设 $\\alpha/\\beta \\to c \\ne -1$，则 $\\alpha + \\beta = (c+1)\\beta + o(\\beta)$，系数 $c+1 \\ne 0$，主项阶数确实保持不变——去拿 $(\\tan x - \\sin x)/x^3$ 验证一下 $c=-1$ 的反面情形。',
+          '对，关键就在这个 $-1$。若 $\\alpha/\\beta$ 的极限是有限数 $c\\ne -1$，则 $\\alpha + \\beta = (c+1)\\beta + o(\\beta)$，主项还在。再看 $\\tan x - \\sin x$，这里的两项相加时发生了什么？',
       },
     ],
     understandingText:
@@ -152,7 +152,7 @@ export const showcaseScenes = [
         thinkingDetail:
           '学生已经对死记口诀产生合理怀疑。禁止用模糊经验敷衍，要求其把波浪号改写为 sin x = x + o(x) 分别代入相加式与相减式，亲眼看到一阶项抵消现场。',
         toolFile: '03-无穷小等价与替换边界.md',
-        md: '因为那句口诀本来就是给懒得看阶数的人编的拐杖。把波浪号写成精确等式：$$\\sin x = x + o(x).$$\n你分别把它代进 $\\frac{\\sin x + x}{x}$ 和 $\\frac{\\sin x - x}{x^3}$，自己看分子里的一阶项 $x$ 各自发生了什么？',
+        md: '你举的例子确实能推翻“绝对禁用”。我们把替换时省掉的那部分写回来：$$\\sin x = x + o(x).$$\n分别代进 $\\frac{\\sin x + x}{x}$ 和 $\\frac{\\sin x - x}{x^3}$，两个分子里的一阶项有什么不同？',
         docChips: ['03-无穷小等价与替换边界', '07-例题-根式差的极限'],
       },
       {
@@ -245,7 +245,7 @@ export const extraLessonScenes = {
     teacherName: '绘梨学姐',
     teacherTag: '幻视图解',
     avatarFile: 'teacher-illustrator.png',
-    docPath: '卡片/分布曲线交点与对数线性关系.md',
+    docPath: '08-交点与对数比值读图.md',
     docShort: '分布曲线交点与对数线性',
     guideShort: '00-导读',
     boardShort: '三大守恒与交点.canvas',
@@ -255,7 +255,7 @@ export const extraLessonScenes = {
     problemMd:
       '在水溶液型体分布图（$\\delta_i\\text{-pH}$ 图）中，相邻型体交点 $\\delta_0 = \\delta_1$ 横坐标满足 $\\mathrm{pH} = \\mathrm{p}K_{a1}$。为什么不能把两条分布曲线交点的纵坐标一律背成精确的 $0.50$？',
     figureKind: 'ion-curve',
-    sourceNote: '节选自内置公开标杆集《离子平衡与分布系数》· 卡片/分布曲线交点与对数线性关系.md',
+    sourceNote: '节选自内置公开标杆集《离子平衡与分布系数》· 08-交点与对数比值读图.md',
     hintTitle: '检查同一 pH 垂线上第三种型体的占比是否真为零',
     hintMd:
       '写出三型体归一化条件 $\\delta_0 + \\delta_1 + \\delta_2 = 1$。在 $\\delta_0 = \\delta_1$ 处，$2\\delta_0 + \\delta_2 = 1$，交点高度取决于 $K_{a2}/K_{a1}$ 的大小！',
@@ -379,7 +379,7 @@ export const extraLessonScenes = {
     setTitle: '线性代数 · 特征值与正定',
     roomTab: '正定判据反例辨析',
     teacherName: '夜久导师',
-    teacherTag: '毒舌审稿',
+    teacherTag: '严谨思辨',
     avatarFile: 'teacher-demon.png',
     docPath: '10-例题-正特征值为何仍不够.md',
     docShort: '10-正特征值为何仍不够',
@@ -429,10 +429,10 @@ export const extraLessonScenes = {
       },
       {
         role: 'assistant',
-        thinkingSummary: '严抓漏掉“实对称”前提的典型跳步，令其亲手算 x=(1,-1)ᵀ 撞墙验证',
-        thinkingDetail: '学生把实对称矩阵的谱判据套到了非对称上三角矩阵上。不长篇讲理论，直接给特值向量 (1, -1)ᵀ 让其算出负数当场清醒。',
+        thinkingSummary: '用一个具体向量检验正定判据的适用条件',
+        thinkingDetail: '学生算对了特征值。取两个分量异号的向量，让学生观察交叉项对二次型的影响，再回看定理的前提。',
         toolFile: '10-例题-正特征值为何仍不够.md',
-        md: '背定理只背下半句，考场上最喜欢的就是你这种送分题选手。\n\n别急着套特征值，你把 $x = (1, -1)^T$ 代进 $x^T C x = x_1^2 + 4x_1x_2 + x_2^2$ 算出来是多少？看着算出来的那个负数，再想想书上正定定理开头漏了哪三个字？',
+        md: '两个特征值确实都是 $1$。要检验“对所有非零向量都大于零”，我们可以挑一个让交叉项为负的向量。\n\n把 $x = (1, -1)^T$ 代进 $x^T C x = x_1^2 + 4x_1x_2 + x_2^2$，结果还大于零吗？',
         docChips: ['10-例题-正特征值为何仍不够', '06-正定与Sylvester判据'],
       },
       {

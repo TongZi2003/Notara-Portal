@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "notara-catalog/v1",
+  "id": "notara-uni-math-feed",
+  "label": "大学数理几何直观代码微课源",
+  "author": "Notara 官方公开教研站",
+  "description": "用矢量交互代码视频与反例白板打通线性代数特征值与二次型正定边界，支持免登录订阅，更新时不覆盖个人笔记。",
+  "items": [
+    {
+      "id": "code-video-eigen-geometry",
+      "version": "1.1.0",
+      "subjectKey": "uni-linalg",
+      "entryPath": "00-课程.md",
+      "title": "代码微课 · 特征值拉伸与二次型几何直觉",
+      "description": "矢量代码视频直观演示矩阵把单位圆压成椭圆、实对称正交特征轴，以及非对称矩阵“全正特征值却不定”的反例；暂停即可拖动向量角度 θ 实时观察 vᵀAv。",
+      "subject": "大学数学 · 线性代数",
+      "stage": "拓展包",
+      "prerequisites": [
+        "2×2 矩阵与向量乘法、向量内积与夹角"
+      ],
+      "chapters": [
+        "第 1–2 幕：单位圆变换与方向不变的特征轴",
+        "第 3–4 幕：实对称正交正定 vs 非对称上三角不定陷阱"
+      ],
+      "tags": [
+        "公开开源",
+        "代码视频",
+        "线性代数",
+        "特征值",
+        "二次型"
+      ],
+      "recommendedClub": {
+        "defaultTeacherKey": "teacher-demon",
+        "defaultCompanionPreset": "companion-gpt"
+      },
+      "packMode": "full",
+      "accessTier": "free",
+      "creditCost": 0,
+      "priceCny": 0,
+      "requiresAccount": false,
+      "updatedAt": "2026-12-03",
+      "updateCadence": "公开示范源 · 随微课脚本持续迭代",
+      "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-03",
+          "tag": "独立本地课程",
+          "highlights": [
+            "以 00-课程.md 打开学习路线；再次下载会创建新学习集。"
+          ]
+        },
+        {
+          "version": "1.0.0",
+          "date": "2026-11-19",
+          "tag": "首个公开代码视频微课",
+          "highlights": [
+            "内置 4 幕 48 秒线性代数几何代码视频，实时画出单位圆、像椭圆、特征轴与负二次型扇区。",
+            "附概念卡、非对称矩阵反例卡与推演白板，支持一键并入现有线代学习集且不覆盖原笔记。"
+          ]
+        }
+      ],
+      "markdownCount": 3,
+      "cardCount": 2,
+      "codeCount": 0,
+      "labCount": 1,
+      "bundleUrl": "../open-labs/bundles/code-video-eigen-geometry.1.1.0.notara-pack.json",
+      "bundleSha256": "1d94ecd59c067ff87be5c6998fc94d6735efca35e1ea39be2469a61037f407d0",
+      "bundleBytes": 41736
+    }
+  ]
+}

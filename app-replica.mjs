@@ -1101,7 +1101,7 @@ export function renderMarketPlaza({ inLibraryPage = false } = {}) {
         <button type="button" role="tab" class="market-tab" data-market-tab="scout" aria-selected="true">助手筛选公开资料 · 规划</button>
         <button type="button" role="tab" class="market-tab" data-market-tab="connectors" aria-selected="false">公开追更课程源</button>
         <button type="button" role="tab" class="market-tab" data-market-tab="packs" aria-selected="false">跨学科拓展包</button>
-        <button type="button" role="tab" class="market-tab" data-market-tab="publish" aria-selected="false">学法与净本分享</button>
+        <button type="button" role="tab" class="market-tab" data-market-tab="methods" aria-selected="false">学习方法与角色</button>
       </div>
     </div>
 
@@ -1158,7 +1158,7 @@ export function renderMarketPlaza({ inLibraryPage = false } = {}) {
             <div class="market-scout-point">
               <span class="pedagogy-stage-idx">03 · 省心又清醒的人机分工</span>
               <h4>找资料归档交给助手，思考与发帖留给自己</h4>
-              <p>浏览公开讨论、筛除无关噪音与归档资料的活交给个人学习助手代劳，但写进智能笔记本的理解与发往社区的帖子必须出自你自己的大脑思考；对外分享课程包前，系统也会先帮你剥离私人记录。</p>
+              <p>浏览公开讨论、筛除无关噪音与归档资料的活交给个人学习助手代劳，但写进智能笔记本的理解与发往社区的帖子必须出自你自己的大脑思考。</p>
             </div>
           </div>
         </div>
@@ -1250,19 +1250,12 @@ export function renderMarketPlaza({ inLibraryPage = false } = {}) {
         </div>
       </div>
 
-      <!-- Tab 3: Study Methods Workshop & Clean-Copy Publishing -->
-      <div class="market-panel" data-market-panel="publish" hidden>
-        <div class="market-publish-grid">
-          <div class="market-publish-card">
-            <span class="wf-pill wf-pill--done">按需启用 · 权限分开管理</span>
-            <h4>学习方法包与同桌、老师角色档案</h4>
-            <p>无论是考后整卷复盘、考前 30 分钟盲区快筛，还是不同风格的同桌与老师设定，都可以按需要从市集中单独选取使用。资料包与可执行扩展分开管理，下载资料包不会自动执行外部脚本。</p>
-          </div>
-          <div class="market-publish-card">
-            <span class="wf-pill wf-pill--warm">导出前预览 · 自动清除私人记录</span>
-            <h4>将整理好的学习集导出为不含私人笔记的「净本」</h4>
-            <p>课程结束后，如果你想把整理好的知识图谱、章节导读和白板分享给同学或发布到公开源，系统会自动清除其中的个人理解、日记与复习记录，供你逐项预览确认后生成「净本」压缩包。</p>
-          </div>
+      <!-- Tab 3: Study Methods & Roles -->
+      <div class="market-panel" data-market-panel="methods" hidden>
+        <div class="market-pack-card">
+          <span class="wf-pill wf-pill--done">按需启用 · 权限分开管理</span>
+          <h4>学习方法包与同桌、老师角色档案</h4>
+          <p>无论是考后整卷复盘、考前 30 分钟盲区快筛，还是不同风格的同桌与老师设定，都可以按需要从市集中单独选取使用。资料包与可执行扩展分开管理，下载资料包不会自动执行外部脚本。</p>
         </div>
       </div>
     </div>

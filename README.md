@@ -8,7 +8,7 @@
 2. **第二屏 · 心智之镜（`#manifesto`）**：以「**以“人”为镜，可以明得失。**」题记与三段短序阐明人机分工哲学。
 3. **第三屏 · 三段式混合教法（`#pedagogy`）**：以「**取百家教法之长，不拘泥于单一教条。**」讲清按认知火候动态切换的三段式教法（踮脚也够不着时高密度直讲铺底 → 够一下能触到时苏格拉底法搭梯 → 觉得掌握时费曼法同桌盲测验真 + 按场景随时切换的学习方法）。
 4. **第四屏 · 五大核心工作流（`#workbench`）**：以「**让读过的每一份资料，真正长成你自己的知识体系。**」统摄支撑上述教法的学习闭环（会生长的知识图谱、首页管家与专题课堂分工、可视化推演白板、记得习惯的老师与同桌、分清真会与看懂的复习节奏），并以学生可读的语言配齐交互式自检演示。
-5. **第五屏 · 资源市集与学习社区（`#sets` & `/library/`）**：展示公开课程包市集、助手筛帖规划以及「导出净本」隐私保护分享流程，并区分随包附赠的**开箱起步样卷**。
+5. **第五屏 · 资源市集与学习社区（`#sets` & `/library/`）**：浏览课程目录、下载既有公开课程包，或试看随桌面版内置的开箱样卷。
 6. **图文功能说明页（`/features/`）**：面向学生的 Beta 2 图文上手手册，配真实客户端实景图讲解导资料、按课表学与随时快问两种节奏、白板与同桌盲测、12 周诚实统计页、知识星图按日期点亮回放，以及分角色省钱选模型与签名热更新说明。
 7. **三封公开信（`#letters` & `/letters/`）**：写给中学生、大学生与终身学习者的横格信笺。
 8. **纯粹契约、下载与上手（`#contract` & `/guide/`）**：本地 `.md` / `.canvas` 开放文件归属、桌面安装包与发布说明、系统安全放行、免注册自带密钥省钱策略与三步开机指南。
@@ -20,9 +20,10 @@
 
 ```sh
 node apps/portal/build.mjs
-python3 -m http.server 8080 --bind 127.0.0.1 --directory apps/portal/dist
-NOTARA_DISABLE_EXTERNAL_GUI_OPEN=1 node scripts/test-learning-portal.mjs http://127.0.0.1:8080/
+NOTARA_UI_HEADLESS=1 NOTARA_DISABLE_EXTERNAL_GUI_OPEN=1 NOTARA_DISABLE_KEYCHAIN=1 NOTARA_DISABLE_OS_KEYCHAIN=1 node --test scripts/portal-open-feeds.test.mjs
 ```
+
+构建会原样复制 `released/` 中 2026-12-02 门户存档的公开目录、五门课程包及互动演示，原有 URL 不变。`feeds-src/` 保留为学习资料存档，构建不读取其中的文件，也不接受课程包或源目录作为输入。
 
 ## 独立静态站仓与阿里云 ESA Pages 自动发布
 
@@ -32,4 +33,4 @@ NOTARA_DISABLE_EXTERNAL_GUI_OPEN=1 node scripts/test-learning-portal.mjs http://
 node apps/portal/sync-standalone.mjs
 ```
 
-独立仓（`TongZi2003/Notara-Portal`）自带 `esa.jsonc`（根目录保持 `/`），阿里云 ESA Pages 自动执行 `npm ci --no-audit --no-fund && npm run build` 并发布 `./dist`（含 `404.html`、`/install/` 兼容路由、`robots.txt` 与 `sitemap.xml`）。
+独立仓（`TongZi2003/Notara-Portal`）自带 `esa.jsonc`（根目录保持 `/`），阿里云 ESA Pages 自动执行 `npm ci --no-audit --no-fund && npm run build` 并发布 `./dist`（含 `404.html`、`/install/` 兼容路由、`robots.txt` 与 `sitemap.xml`）。同步命令只准备本地静态站文件。

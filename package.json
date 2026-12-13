@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Standalone static portal website for oh-my-student.com & learn.oh-my-student.com (Alibaba Cloud ESA Pages).",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=24"
   },
   "scripts": {
     "build": "node build.mjs"

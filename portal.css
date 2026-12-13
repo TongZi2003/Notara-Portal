@@ -1879,8 +1879,7 @@ a {
 }
 
 .market-feed-card h4,
-.market-pack-card h4,
-.market-publish-card h4 {
+.market-pack-card h4 {
   margin: 2px 0 0;
   font-family: var(--font-serif);
   font-size: 1.03rem;
@@ -1890,8 +1889,7 @@ a {
 }
 
 .market-feed-card p,
-.market-pack-card p,
-.market-publish-card p {
+.market-pack-card p {
   margin: 0;
   font-size: 12.5px;
   line-height: 1.68;
@@ -1964,23 +1962,6 @@ a {
   font-size: 11px;
   font-weight: 600;
   color: var(--umber);
-}
-
-.market-publish-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.market-publish-card {
-  padding: 16px 18px;
-  border-radius: 10px;
-  border: 1px solid var(--rule-strong);
-  background: var(--paper-subtle);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
 }
 
 .starter-shelf-block {
@@ -2959,7 +2940,6 @@ a {
   .market-scout-layout,
   .market-feed-grid,
   .market-pack-grid,
-  .market-publish-grid,
   .pedagogy-stages-grid {
     grid-template-columns: 1fr;
   }
@@ -3176,3 +3156,11 @@ a {
     display: none;
   }
 }
+
+.public-editions { padding: clamp(24px,4vw,44px) clamp(16px,3vw,32px); }
+.public-editions h2 { margin: 0 0 14px; font-size: clamp(20px,2.25vw,28px); }
+.public-editions article { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.public-editions article > div { flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere; }
+.public-editions h3 { margin: 0 0 4px; font-size: 18px; }
+.public-editions p { margin: 2px 0; color: var(--ink-secondary); font-size: 14px; }
+.public-editions .btn-quiet { white-space: nowrap; }

@@ -1,12 +1,7 @@
 // Architectural ink plates & mathematical diagrams for Notara's public pages.
 // Palette strictly adheres to warm cotton paper & sepia/umber ink (zero green).
 
-export const mark = `<svg class="brand-mark" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none">
-  <rect x="2.25" y="2.75" width="15.5" height="14.5" rx="2" stroke="currentColor" stroke-width="1.3"/>
-  <line x1="10" y1="2.75" x2="10" y2="17.25" stroke="currentColor" stroke-width="1.1" stroke-dasharray="1.8 1.6"/>
-  <circle cx="6.3" cy="10" r="1.45" stroke="currentColor" stroke-width="1.2"/>
-  <circle cx="13.7" cy="10" r="1.45" fill="currentColor"/>
-</svg>`;
+export { notaraMark as mark } from './brand-mark.mjs';
 
 export function showcaseFigure(kind) {
   if (kind === 'tangent-boundary') {
