@@ -424,7 +424,8 @@ function renderHome() {
 function renderLibraryPage(currentPath, courses) {
   const downloads = `<section class="wrap public-editions" aria-label="可下载的学习集">
     <h2>可下载的学习集</h2>
-    ${courses.map(p=>`<article><div><h3>${esc(p.title)}</h3>
+    ${courses.map(p=>`<article id="${esc(p.id)}"><div><h3>${esc(p.title)}</h3>
+      ${p.tags?.includes('视频同款') && releasedDemoSlugs[p.id] ? `<p>产品视频配套学习集 · <a href="/code-video/#${esc(p.id)}">在线体验互动微课 →</a></p>` : ''}
       <p>v${esc(p.version)}${p.cardCount?' · '+p.cardCount+' 张知识卡':''}</p>
       ${p.prerequisites.length?`<p>先修：${esc(p.prerequisites.join('；'))}</p>`:''}</div>
       <a class="btn-quiet" href="/feeds/open-labs/${esc(p.bundleUrl.slice(2))}" aria-label="下载《${esc(p.title)}》" download>下载课程包 ↓</a></article>`).join('')}
@@ -935,18 +936,21 @@ const releasedDemoSlugs = {
   'code-video-eigen-geometry': 'eigen-geometry',
   'code-video-elementary-functions': 'elementary-functions',
   'hs-math-functions-mastery': 'hs-math-functions-mastery',
+  'hs-math-absolute-value': 'absolute-value',
 };
 
 function renderCodeVideoPage(catalogItems) {
   const itemsHtml = catalogItems.filter((item) => Object.hasOwn(releasedDemoSlugs, item.id)).map((meta, idx) => {
     const kb = `${Math.max(1, Math.round(meta.bundleBytes / 1024))} KB`;
-    return `<section class="chapter" style="padding-top:${idx === 0 ? '24px' : '44px'};border-top:${idx === 0 ? '0' : '1px solid var(--rule)'};">
+    return `<section class="chapter" id="${esc(meta.id)}" style="padding-top:${idx === 0 ? '24px' : '44px'};border-top:${idx === 0 ? '0' : '1px solid var(--rule)'};">
       <div class="chapter-head chapter-head--wide" style="margin-bottom:20px;">
         <p class="section-rubric">代码视频样板 0${idx + 1} · ${esc(meta.subject)}</p>
         <h2>${esc(meta.title)}</h2>
         <p>${esc(meta.description)}</p>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-muted);">
           <span>课程包：<strong>${esc(kb)}</strong></span>
+          <span>·</span>
+          <a class="btn-quiet" href="/feeds/open-labs/${esc(meta.bundleUrl.slice(2))}" aria-label="下载《${esc(meta.title)}》" download>下载课程包 ↓</a>
           <span>·</span>
           <a href="/feeds/open-labs/${esc(meta.bundleUrl.slice(2))}" style="color:var(--accent);text-decoration:underline;">查看课程包原始文件 ↗</a>
         </div>
@@ -974,7 +978,7 @@ function renderCodeVideoPage(catalogItems) {
         <div style="margin-top:18px;padding:12px 16px;border-radius:10px;border:1px solid var(--rule-strong);background:var(--paper-sheet);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div style="min-width:0;font-size:13px;">
             <strong style="display:block;margin-bottom:3px;color:var(--ink);">桌面端获取方式（当前内测路径）：</strong>
-            <span style="color:var(--ink-secondary);line-height:1.6;">在「我的书房」直接浏览内置课程或点击「刷新外部源」按需拉取已启用外部源；也可通过「新建学习集 → 导入本地课程包」加载本地 <code>.zip</code> / <code>.notara-pack.json</code>。</span>
+            <span style="color:var(--ink-secondary);line-height:1.6;">在「我的书房」直接浏览内置课程或点击「刷新外部源」按需拉取已启用外部源；也可通过「新建或导入学习集 → 导入学习集包」加载本地 <code>.zip</code> / <code>.notara-pack.json</code>。</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a class="btn-quiet" href="/feeds/open-labs/catalog.json">查看课程目录清单 ↗</a>

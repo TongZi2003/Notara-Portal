@@ -23,7 +23,7 @@ node apps/portal/build.mjs
 NOTARA_UI_HEADLESS=1 NOTARA_DISABLE_EXTERNAL_GUI_OPEN=1 NOTARA_DISABLE_KEYCHAIN=1 NOTARA_DISABLE_OS_KEYCHAIN=1 node --test scripts/portal-open-feeds.test.mjs
 ```
 
-构建会原样复制 `released/` 中 2026-12-02 门户存档的公开目录、五门课程包及互动演示，原有 URL 不变。`feeds-src/` 保留为学习资料存档，构建不读取其中的文件，也不接受课程包或源目录作为输入。
+构建会原样复制 `released/` 中已发布的公开目录、课程包及互动演示，原有 URL 不变。`feeds-src/` 保留为学习资料存档，构建不读取其中的文件，也不接受课程包或源目录作为输入。
 
 ## 独立静态站仓与阿里云 ESA Pages 自动发布
 

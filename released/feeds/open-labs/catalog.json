@@ -318,6 +318,60 @@
       "bundleUrl": "./bundles/hs-math-functions-mastery.1.1.0.notara-pack.json",
       "bundleSha256": "258966b3a9c705f3942cf8eec4be09ad716cb9975276f33b8fe73ab21e4b1721",
       "bundleBytes": 2362042
+    },
+    {
+      "id": "hs-math-absolute-value",
+      "version": "1.1.0",
+      "subjectKey": "hs-math-absolute-value",
+      "entryPath": "00-课程.md",
+      "title": "绝对值与函数",
+      "description": "《我给六年前的自己，做了一款自学软件》配套学习集。先把水平线从 1.5 拖到 2.5，交点从八个变成两个，为什么偏偏跳过了六个？接下来的几讲里，我们还会把二次函数的系数范围、抛物线上的矩形和圆锥的最大体积拼在同一页上。",
+      "subject": "高中数学 · 绝对值与函数",
+      "stage": "高中",
+      "prerequisites": [
+        "二次函数图像、绝对值与对数的基本运算"
+      ],
+      "chapters": [
+        "一条水平线能穿过几次",
+        "整条曲线都在两条线之间",
+        "同一个不等式，换一道题"
+      ],
+      "tags": [
+        "绝对值",
+        "高中数学",
+        "函数图像",
+        "数形结合",
+        "视频同款"
+      ],
+      "recommendedClub": {
+        "defaultTeacherKey": "teacher-shirakawa",
+        "defaultCompanionPreset": "companion-deepseek"
+      },
+      "packMode": "full",
+      "accessTier": "free",
+      "creditCost": 0,
+      "priceCny": 0,
+      "requiresAccount": false,
+      "updatedAt": "2026-12-14",
+      "updateCadence": "高中数学 · 绝对值专题",
+      "changelog": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-14",
+          "tag": "视频配套学习集",
+          "highlights": [
+            "六讲、20 张卡片、两份讲义和三份互动微课。",
+            "从第 2 讲打开「六个交点去哪儿了」，拖动水平线比较交点数。"
+          ]
+        }
+      ],
+      "markdownCount": 23,
+      "cardCount": 20,
+      "codeCount": 0,
+      "labCount": 3,
+      "bundleUrl": "./bundles/hs-math-absolute-value.1.1.0.notara-pack.json",
+      "bundleSha256": "c77b0ea5c040ee1e57cb596878e57008f56ee8405162ea739ff2c377a01a7e51",
+      "bundleBytes": 322793
     }
   ]
 }
