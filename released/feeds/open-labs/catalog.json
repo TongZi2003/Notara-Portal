@@ -442,19 +442,19 @@
     },
     {
       "id": "hs-chem-g10-fall-final",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "subjectKey": "chem-bio",
       "entryPath": "00-课程.md",
       "title": "高一化学期末重难点突破",
-      "description": "人教版必修第一册期末复习。用综合题串起八个专题，按需选择常规 22 题、强化 28 题或完整 34 题。可以从一处错因回到原题，也可以按整讲练习后独立考察。",
+      "description": "人教版高中化学必修第一册期末复习。共 9 讲、34 道综合题，含两次独立检测。可按复习时间选择 22、28 或 34 题，也可根据常见错误查阅相关知识点和解题方法。",
       "subject": "高中化学",
       "stage": "高一上学期 · 期末复习",
       "prerequisites": [],
       "chapters": [
-        "四讲主练",
-        "实验加练",
-        "独立考察",
-        "机理选做"
+        "专题复习",
+        "定量实验与数据分析",
+        "独立检测",
+        "拓展练习"
       ],
       "tags": [
         "高一化学",
@@ -471,6 +471,15 @@
       "updateCadence": "高中化学 · 高一上学期期末专题",
       "changelog": [
         {
+          "version": "1.0.1",
+          "date": "2026-12-16",
+          "tag": "课程修订",
+          "highlights": [
+            "9 讲题单逐题列出已知条件和作答要求，知识卡、方法卡和综合题改用高中化学教学用语。",
+            "按常见错误查找相关知识和练习，新增专题复习指南。"
+          ]
+        },
+        {
           "version": "1.0.0",
           "date": "2026-12-16",
           "tag": "期末复习",
@@ -484,9 +493,9 @@
       "cardCount": 94,
       "codeCount": 0,
       "labCount": 9,
-      "bundleUrl": "./bundles/hs-chem-g10-fall-final.1.0.0.notara-pack.json",
-      "bundleSha256": "b2b2547f6dbd977129537858b25bcd7000edc2e22d697bc2dff0b4c676191d52",
-      "bundleBytes": 593583
+      "bundleUrl": "./bundles/hs-chem-g10-fall-final.1.0.1.notara-pack.json",
+      "bundleSha256": "07d54bf2dd2abe215b9b10e2120000d338088c5144df71383783468e1e0b8d37",
+      "bundleBytes": 594287
     }
   ]
 }
