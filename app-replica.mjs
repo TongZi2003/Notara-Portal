@@ -86,7 +86,7 @@ export function renderPixelAvatar(file, size = 24, extraClass = '') {
 export function renderLeftRail({ activeVaultId = '', hubActive = false, embedMode = false }) {
   const hubAttrs = embedMode
     ? `type="button" data-rail-scene="hub-shelf"`
-    : `href="/library/"`;
+    : `href="/"`;
   const hubTag = embedMode ? 'button' : 'a';
 
   const itemsHtml = railSubjects
@@ -123,17 +123,13 @@ export function renderLeftRail({ activeVaultId = '', hubActive = false, embedMod
       class="pa-global-hub-btn"
       ${hubActive ? 'data-active="true"' : ''}
       ${hubAttrs}
-      title="私人书房 · 跨学科书架总览"
-      aria-label="私人书房"
+      aria-label="${embedMode ? '私人书房' : '返回 Notara 首页'}"
     >
       ${icons.bookshelf}
     </${hubTag}>
     <div class="pa-rail-divider"></div>
     <div class="pa-rail-vaults">
       ${itemsHtml}
-      <a href="/library/" class="pa-rail-btn pa-rail-new-vault-btn" title="从公开标杆库添置学习集" aria-label="添置学习集">
-        ${icons.plus}
-      </a>
     </div>
     <div class="pa-rail-spacer"></div>
     <div class="pa-rail-actions" aria-hidden="true">
@@ -670,7 +666,7 @@ export function renderPedagogyShowcase() {
       <div class="pedagogy-skill-foot">
         <div>
           <strong>针对不同学习环节的专项方法包：</strong>
-          <span>除三段式主干外，<strong>命题人视角拆条件</strong>、<strong>波利亚解题启发</strong>、<strong>考前 30 分钟盲区快筛</strong>与<strong>复习比较头脑风暴</strong>等方法均整理为按需加载的专项指南，课堂中途可随时切换，也可在资源市集中添置扩展。</span>
+          <span>除三段式主干外，<strong>命题人视角拆条件</strong>、<strong>波利亚解题启发</strong>、<strong>考前 30 分钟盲区快筛</strong>与<strong>复习比较头脑风暴</strong>等方法均整理为按需加载的专项指南，课堂中途可随时切换。</span>
         </div>
       </div>
     </div>
@@ -1088,180 +1084,6 @@ export function renderWorkbenchActs() {
   </div>`;
 }
 
-export function renderMarketPlaza({ inLibraryPage = false } = {}) {
-  const actionHref = inLibraryPage ? '/guide/#download' : '/library/';
-  const actionLabel = inLibraryPage ? '下载桌面版订阅公开源' : '前往市集与选书台';
-  return `<div class="specimen-window market-plaza-window" data-market-demo>
-    <div class="specimen-bar market-plaza-bar">
-      <div class="market-brand-line">
-        <span class="market-stamp">集</span>
-        <strong>Notara 资源市集与学习社区</strong>
-      </div>
-      <div class="market-tabs" role="tablist" aria-label="资源市集与社区板块">
-        <button type="button" role="tab" class="market-tab" data-market-tab="scout" aria-selected="true">助手筛选公开资料 · 规划</button>
-        <button type="button" role="tab" class="market-tab" data-market-tab="connectors" aria-selected="false">公开追更课程源</button>
-        <button type="button" role="tab" class="market-tab" data-market-tab="packs" aria-selected="false">跨学科拓展包</button>
-        <button type="button" role="tab" class="market-tab" data-market-tab="methods" aria-selected="false">学习方法与角色</button>
-      </div>
-    </div>
-
-    <div class="specimen-body market-plaza-body">
-      <!-- Tab 0 (Default): Assistant Scout & Learning Community (Roadmap) -->
-      <div class="market-panel" data-market-panel="scout">
-        <div class="market-scout-layout">
-          <div class="market-scout-digest">
-            <div class="market-scout-head">
-              <div class="market-scout-who">
-                ${renderPixelAvatar('notara-coordinator.png', 24)}
-                <strong>星野 · 社区定时巡站简报</strong>
-              </div>
-              <span class="wf-pill wf-pill--warm">路线图规划中 · 后台静默收件不打断课堂</span>
-            </div>
-            <p class="market-scout-intro">
-              “昨晚按你的授权浏览了 <code>#新高考导数</code> 与 <code>#线性代数微件</code> 公开讨论区，过滤掉与具体题目无关的情绪帖后，挑出两份与你本周学习进度直接衔接的资料：”
-            </p>
-
-            <div class="market-scout-items">
-              <div class="market-scout-item">
-                <div class="market-scout-item-top">
-                  <span class="wf-pill wf-pill--done">互动小教具 · 点开就能摆弄参数</span>
-                  <span class="market-cadence">衔接明日导读：特征值与二次型</span>
-                </div>
-                <h4>学长刚分享了《二次型椭圆主轴旋转探针.html》</h4>
-                <p>里面带着直观动手微件和一张反例卡，拖动参数就能看清正交变换是怎么转出主轴的，明天聊这节时可以直接调出来给你直观感受。</p>
-              </div>
-
-              <div class="market-scout-item">
-                <div class="market-scout-item-top">
-                  <span class="wf-pill wf-pill--done">考后 24 小时新题跟踪 · 贴合你的卡点</span>
-                  <span class="market-cadence">恰好对应你上周卡住的隐零点</span>
-                </div>
-                <h4>《函数、导数与放缩》推送 v1.2 十月联考 T21 变式补充包</h4>
-                <p>课程源刚加了今年联考压轴第二问的隐零点整体消元变式；对照后发现和上周你卡住的例 4 是同一个套路，可以一键加进本地图谱，而且原封不动留着你自己写过的笔记。</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="market-scout-pillars">
-            <div class="market-scout-point">
-              <span class="pedagogy-stage-idx">01 · 过滤无关情绪噪音</span>
-              <h4>刷帖找资料的杂活交给个人学习助手</h4>
-              <p>考前自己翻公开社区找题时，往往被大量渲染紧张情绪的帖子消耗精力。由了解你当前进度的个人学习助手去浏览公开讨论，直接筛出贴合你当下卡点的好题、反例与别人有启发性的思路。</p>
-            </div>
-
-            <div class="market-scout-point">
-              <span class="pedagogy-stage-idx">02 · 能看懂你动作的动态微课</span>
-              <h4>随时暂停拖滑块，AI 也能看清你停在哪一幕</h4>
-              <p>公开源里分享的动态微课和函数探针直接由代码驱动画面：不仅你自己点开就能拖动滑块看变化，书房里的老师也能直接读懂你停在哪个画面和参数上，顺着当前画面给你讲明白。</p>
-            </div>
-
-            <div class="market-scout-point">
-              <span class="pedagogy-stage-idx">03 · 省心又清醒的人机分工</span>
-              <h4>找资料归档交给助手，思考与发帖留给自己</h4>
-              <p>浏览公开讨论、筛除无关噪音与归档资料的活交给个人学习助手代劳，但写进智能笔记本的理解与发往社区的帖子必须出自你自己的大脑思考。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 1: Open Curated Feeds -->
-      <div class="market-panel" data-market-panel="connectors" hidden>
-        <div class="market-feed-grid">
-          <article class="market-feed-card" data-tone="indigo">
-            <div class="market-feed-top">
-              <span class="wf-pill wf-pill--done">高中 · 数学 / 物理 / 化学</span>
-              <span class="market-cadence">每月补充新真题与变式</span>
-            </div>
-            <h4>新高考理科重难点月更源</h4>
-            <p>持续收录各地名校联考导数放缩、电磁感应双杆微元、圆锥曲线定比点差与水溶液三大守恒题包；课程包追更时会直接合进本地图谱，原来写过的「我的理解」与复习时间完全不动。</p>
-            <div class="market-feed-foot">
-              <span>维护：华东重难点教研联盟</span>
-              <code>追更新题不盖原笔记</code>
-            </div>
-          </article>
-
-          <article class="market-feed-card" data-tone="walnut">
-            <div class="market-feed-top">
-              <span class="wf-pill wf-pill--done">大学 · CS:APP / OS / 算法</span>
-              <span class="market-cadence">随实验勘误持续更新</span>
-            </div>
-            <h4>高校计算机与电子系统实验源</h4>
-            <p>配套本地 C11 / Python 动手实验、字节探针、虚拟内存页表和动态规划网格微件，可以一边改代码跑测试，一边讲给看不见答案的盲测同桌听，理清每一步状态转移。</p>
-            <div class="market-feed-foot">
-              <span>维护：CS Systems Study Club</span>
-              <code>含动手小实验</code>
-            </div>
-          </article>
-
-          <article class="market-feed-card" data-tone="terracotta">
-            <div class="market-feed-top">
-              <span class="wf-pill wf-pill--done">大学 &amp; 进阶 · 数理 / 经管</span>
-              <span class="market-cadence">按期中期末双周补充</span>
-            </div>
-            <h4>大学基础课与跨专业搭桥工坊</h4>
-            <p>涵盖数学分析、线性代数、概率统计与宏微观经济核心模型，用二维小例子和反例库帮严格证明搭好台阶，专治大一高数和专业课“听懂老师板书却还是下不了笔”。</p>
-            <div class="market-feed-foot">
-              <span>维护：BaseBridge 学长工作坊</span>
-              <code>几何直觉 × 反例集</code>
-            </div>
-          </article>
-        </div>
-
-        <div class="market-subscribe-bar">
-          <div class="market-sub-copy">
-            <strong>公网公开课程源已经可以试用：</strong>
-            <span>桌面端已默认自带免费开放地址 <code>https://packs.oh-my-student.com/public/feeds/open-labs/catalog.json</code>，免注册就能先试玩「代码视频」互动微课并添回自己的书桌。</span>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;flex:none;">
-            <a class="pa-sdoc-secondary-btn" href="/code-video/" style="text-decoration:none;flex:none;">
-              <span>在线试玩互动代码微课</span>
-              ${icons.arrowRight}
-            </a>
-            <a class="pa-sdoc-ghost-btn pa-sdoc-ghost-btn--bordered" href="${actionHref}" style="text-decoration:none;flex:none;">
-              <span>${actionLabel}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 2: Cross-Subject Expansion Packs & Micro-Labs -->
-      <div class="market-panel" data-market-panel="packs" hidden>
-        <div class="market-pack-grid">
-          <div class="market-pack-card">
-            <div class="market-pack-meta">高中物理 · 力学与电磁综合</div>
-            <h4>电磁感应双杆模型与动量守恒边界</h4>
-            <p>内置不等距轨道和等距轨道对比白板、安培力冲量微元推导卡，还有能动手拖动的速变曲线小工具。</p>
-          </div>
-          <div class="market-pack-card">
-            <div class="market-pack-meta">化学 · 有机与反应原理</div>
-            <h4>有机合成路线倒推与官能团保护</h4>
-            <p>用合成路线白板把断键位点判断、反应条件挑剔点和容易搞混的跨步推导连成一串。</p>
-          </div>
-          <div class="market-pack-card">
-            <div class="market-pack-meta">大学数学 · 概率论与数理统计</div>
-            <h4>贝叶斯更新、似然直观与两类错误</h4>
-            <p>带上动手拖动分布小工具，一口气弄懂条件概率错觉、极大似然想法和假设检验的边界。</p>
-          </div>
-          <div class="market-pack-card">
-            <div class="market-pack-meta">计算机 · 操作系统内核基础</div>
-            <h4>虚拟内存多级页表与缺页中断探针</h4>
-            <p>能一步步点着看虚拟地址拆段、TLB 命中经过与经典的页面置换反例（Belady 异常演示）。</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 3: Study Methods & Roles -->
-      <div class="market-panel" data-market-panel="methods" hidden>
-        <div class="market-pack-card">
-          <span class="wf-pill wf-pill--done">按需启用 · 权限分开管理</span>
-          <h4>学习方法包与同桌、老师角色档案</h4>
-          <p>无论是考后整卷复盘、考前 30 分钟盲区快筛，还是不同风格的同桌与老师设定，都可以按需要从市集中单独选取使用。资料包与可执行扩展分开管理，下载资料包不会自动执行外部脚本。</p>
-        </div>
-      </div>
-    </div>
-  </div>`;
-}
-
 export function renderHubOverviewShell({ learningSets, embedMode = false, primaryHeadingTag = 'h2' }) {
   const filters = [
     ['all', '全部', learningSets.length],
@@ -1314,12 +1136,12 @@ export function renderHubOverviewShell({ learningSets, embedMode = false, primar
       <section class="pa-rightbar pa-global-overview-pane" style="flex:1 1 100%;width:100%;">
         <header class="pa-rightbar-header pa-hub-header" style="justify-content:space-between;">
           <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-            <${primaryHeadingTag} class="pa-global-pane-title" style="margin:0;">私人书房 · 资源市集与开箱样卷</${primaryHeadingTag}>
-            <span class="pa-hub-header-sub">桌面端支持订阅免费公开课程市集 · 下方随包样卷打开网页免登录就能直接试课</span>
+            <${primaryHeadingTag} class="pa-global-pane-title" style="margin:0;">私人书房 · 开箱样卷</${primaryHeadingTag}>
+            <span class="pa-hub-header-sub">下方随包样卷可免登录在线试课</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex:none;">
             <a href="/first-lesson/" class="pa-chip-btn">快速试一课</a>
-            <a href="/guide/#download" class="pa-chip-btn">下载桌面版接入完整市集</a>
+            <a href="/guide/#download" class="pa-chip-btn">下载桌面版</a>
           </div>
         </header>
 
@@ -1329,8 +1151,6 @@ export function renderHubOverviewShell({ learningSets, embedMode = false, primar
               ${renderPixelAvatar('notara-coordinator.png', 28)}
               <span style="font-size:13.5px;color:var(--pa-ink-secondary);flex:1;">星野助教：书架上是随安装包内置的起步样卷（点击可直接在线试课）；在桌面客户端中，还可一键订阅高校实验源、教研月更包或拖入你自己的教材。</span>
             </div>
-
-            ${embedMode ? '' : renderMarketPlaza({ inLibraryPage: true })}
 
             <section class="pa-global-section pa-bookshelf-section">
               <div class="pa-global-section-head" style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">

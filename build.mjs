@@ -8,7 +8,6 @@ import {
   icons,
   renderClothBookshelf,
   renderHubOverviewShell,
-  renderMarketPlaza,
   renderOpenLetters,
   renderPedagogyShowcase,
   renderTeachingComparison,
@@ -48,7 +47,6 @@ const MAC_INSTALLER_URL =
 
 function pageShell({ title, description, currentPath, body, appPage = false }) {
   const isFeatures = currentPath === '/features/' || currentPath.startsWith('/features');
-  const isLibrary = currentPath === '/library/' || currentPath === '/resources/';
   const isGuide = currentPath === '/guide/' || currentPath === '/install/';
   const isLetters = currentPath === '/letters/';
 
@@ -65,7 +63,6 @@ function pageShell({ title, description, currentPath, body, appPage = false }) {
             <a class="nav-hide-sm" href="/#s-flow">智能体框架</a>
             <a class="nav-hide-sm" href="/#s-class">学习模式</a>
             <a href="/features/" ${isFeatures ? 'aria-current="page"' : ''}>功能说明</a>
-            <a href="/library/" ${isLibrary ? 'aria-current="page"' : ''}>资源市集</a>
             <a href="/letters/" ${isLetters ? 'aria-current="page"' : ''}>公开信</a>
             <a class="nav-cta" href="/guide/" ${isGuide ? 'aria-current="page"' : ''}>桌面版</a>
           </nav>
@@ -82,7 +79,6 @@ function pageShell({ title, description, currentPath, body, appPage = false }) {
             <a href="/code-video/">代码视频微课</a>
             <a href="/feeds/open-labs/catalog.json">公开课程包目录</a>
             <a href="/letters/">三封公开信</a>
-            <a href="/library/">资源市集与样卷</a>
             <a href="/guide/">下载与接模型说明</a>
           </div>
         </div>
@@ -210,7 +206,6 @@ function renderHome() {
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="/guide/#download">下载桌面书房</a>
-          <a class="btn-quiet" href="/library/">进入公开书房试读 →</a>
         </div>
       </div>
     </section>
@@ -273,14 +268,9 @@ function renderHome() {
     <section class="chapter" id="sets">
       <div class="wrap">
         <div class="chapter-head chapter-head--wide">
-          <p class="section-rubric">源 · 公开课程包与学习社区</p>
-          <h2>下载校对好的课程包直接开用，<span class="nowrap">和自己的讲义错题随时合进一本。</span></h2>
-          <p>
-            资源市集放出了经过精心挑选与校对的公开课程包，下载下来就能直接跟着学，也能和你自己整理的学校讲义、错题想法随时合并进同一个智能笔记本而不会冲掉旧笔记。我们还规划了配套的学习论坛：平时刷帖筛好思路的事交给个人学习助手去跑腿，而你自己发出的帖子则需要经过自己的思考。
-          </p>
+          <p class="section-rubric">源 · 随包起步样卷</p>
+          <h2>从一节样课开始，<span class="nowrap">也可以带上自己的讲义和错题。</span></h2>
         </div>
-
-        ${renderMarketPlaza()}
 
         <div class="starter-shelf-block">
           <div class="starter-shelf-intro">
@@ -312,7 +302,6 @@ function renderHome() {
               无论是学校印发的 PDF 讲义、期末复习课件、课堂板书照片，还是做了一半卡住的试卷草稿，拖入桌面书房后都能拆解为知识卡片并归入本地图谱，方便随时围绕具体页面展开讨论。
             </p>
           </div>
-          <a class="btn-quiet" href="/library/">进入「私人书房 · 资源市集」完整预览 →</a>
         </div>
       </div>
     </section>
@@ -421,43 +410,17 @@ function renderHome() {
   });
 }
 
-function renderLibraryPage(currentPath, courses) {
-  const downloads = `<section class="wrap public-editions" aria-label="可下载的学习集">
-    <h2>可下载的学习集</h2>
-    ${courses.map(p=>`<article id="${esc(p.id)}"><div><h3>${esc(p.title)}</h3>
-      ${p.tags?.includes('视频同款') && releasedDemoSlugs[p.id] ? `<p>产品视频配套学习集 · <a href="/code-video/#${esc(p.id)}">在线体验互动微课 →</a></p>` : ''}
-      <p>v${esc(p.version)}${p.cardCount?' · '+p.cardCount+' 张卡片':''}</p>
-      ${p.labCount === 0 && p.description ? `<p>${esc(p.description)}</p>` : ''}
-      ${p.prerequisites.length?`<p>先修：${esc(p.prerequisites.join('；'))}</p>`:''}</div>
-      <a class="btn-quiet" href="/feeds/open-labs/${esc(p.bundleUrl.slice(2))}" aria-label="下载《${esc(p.title)}》" download>下载课程包 ↓</a></article>`).join('')}
-  </section>`;
-  const body = `
-    <div class="app-showcase-topbar">
-      <div class="app-showcase-topbar-inner">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <a href="/">← 返回 Notara 首页</a>
-          <span style="opacity:0.4;">|</span>
-          <span>真实客户端「私人书房 · 全局总管」在线预览（免登录）</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:16px;">
-          <a href="/first-lesson/">进入指针交互课堂</a>
-          <a href="/guide/#download">获取桌面版 →</a>
-        </div>
-      </div>
-    </div>
-    ${downloads}
-    <div class="pa-app-window pa-app-window--page">
-      ${renderHubOverviewShell({ learningSets, embedMode: false, primaryHeadingTag: 'h1' })}
-    </div>
-  `;
-
-  return pageShell({
-    title: '资源市集与私人书房 · Notara',
-    description: '1:1 还原 Notara 私人书房、公开课程市集与随包内置免费试读样卷。',
-    currentPath,
-    body,
-    appPage: true,
-  });
+function renderHomeRedirect() {
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=/">
+  <title>Notara</title>
+</head>
+<body><a href="/">返回 Notara 首页</a></body>
+</html>`;
 }
 
 function renderInteractiveLabForLesson(lesson) {
@@ -593,8 +556,6 @@ function renderLessonPage(lesson, currentPath) {
       <div class="app-showcase-topbar-inner">
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
           <a href="/">← 首页</a>
-          <span style="opacity:0.4;">·</span>
-          <a href="/library/">回到公开学习集目录</a>
           <span style="opacity:0.4;">|</span>
           <span>真实书房样课：${esc(lesson.title)}</span>
         </div>
@@ -624,7 +585,11 @@ function renderLessonPage(lesson, currentPath) {
   });
 }
 
-function renderGuide(currentPath = '/guide/') {
+function openCourseBundleHref(item) {
+  return `/feeds/open-labs/${esc(item.bundleUrl.slice(2))}`;
+}
+
+function renderGuide(currentPath, catalogItems) {
   const body = `
     <div class="wrap">
       <header class="page-header">
@@ -714,6 +679,13 @@ function renderGuide(currentPath = '/guide/') {
             <h3>选择内置公开学习集，或拖入自己的讲义与错卷</h3>
             <div class="ledger-body">
               <p>首次创建学习集时，可以直接选用随包附带的高中或大学公开示例集（包含导数、离子平衡、高等数学、线性代数等），也可以直接把学校下发的 PDF 讲义、试卷图片和随堂笔记拖入窗口，由后台工作员整理进同一张本地知识图谱。</p>
+              <details id="course-downloads">
+                <summary>下载已公开的学习集包</summary>
+                <p>下载后，在桌面端选择「新建或导入学习集 → 导入学习集包」。</p>
+                <ul>
+                  ${catalogItems.map(item => `<li><a href="${openCourseBundleHref(item)}" download>${esc(item.title)}</a></li>`).join('\n                  ')}
+                </ul>
+              </details>
             </div>
           </div>
           <div class="ledger-row">
@@ -951,9 +923,9 @@ function renderCodeVideoPage(catalogItems) {
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink-muted);">
           <span>课程包：<strong>${esc(kb)}</strong></span>
           <span>·</span>
-          <a class="btn-quiet" href="/feeds/open-labs/${esc(meta.bundleUrl.slice(2))}" aria-label="下载《${esc(meta.title)}》" download>下载课程包 ↓</a>
+          <a class="btn-quiet" href="${openCourseBundleHref(meta)}" aria-label="下载《${esc(meta.title)}》" download>下载课程包 ↓</a>
           <span>·</span>
-          <a href="/feeds/open-labs/${esc(meta.bundleUrl.slice(2))}" style="color:var(--accent);text-decoration:underline;">查看课程包原始文件 ↗</a>
+          <a href="${openCourseBundleHref(meta)}" style="color:var(--accent);text-decoration:underline;">查看课程包原始文件 ↗</a>
         </div>
       </div>
       <div style="border:1px solid rgba(92,76,58,0.22);border-radius:8px;overflow:hidden;background:#f6f1e6;box-shadow:0 8px 26px rgba(44,39,34,0.06);">
@@ -983,7 +955,6 @@ function renderCodeVideoPage(catalogItems) {
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a class="btn-quiet" href="/feeds/open-labs/catalog.json">查看课程目录清单 ↗</a>
-            <a class="btn-primary" href="/library/">返回资源市集与样卷</a>
           </div>
         </div>
       </header>
@@ -1007,11 +978,10 @@ function render404Page() {
         <p class="section-rubric">404 · 页面未找到</p>
         <h1>这一页暂时不在书房里。</h1>
         <p class="hero-lead">
-          你访问的地址可能已移动或输入有误。可以直接回到首页，或进资源市集挑一节实景课开始试读。
+          你访问的地址可能已移动或输入有误。
         </p>
         <div class="hero-actions">
           <a class="btn-primary" href="/">回到 Notara 首页</a>
-          <a class="btn-quiet" href="/library/">进入公开书房试读 →</a>
         </div>
       </div>
     </section>
@@ -1019,7 +989,7 @@ function render404Page() {
 
   return pageShell({
     title: '页面未找到 · Notara',
-    description: '你访问的 Notara 页面不存在，请返回首页或公开书房试读目录。',
+    description: '你访问的 Notara 页面不存在，请返回首页。',
     currentPath: '/404.html',
     body,
   });
@@ -1200,14 +1170,15 @@ await writeFile(join(distDir, 'index.html'), homeV2Html, 'utf8');
 await writeFile(join(distDir, '404.html'), render404Page(), 'utf8');
 
 await writeRoute('features', renderFeaturesPage());
-await writeRoute('library', renderLibraryPage('/library/', openFeedItems));
-await writeRoute('resources', renderLibraryPage('/resources/', openFeedItems));
+for (const route of ['library', 'resources']) {
+  await writeRoute(route, renderHomeRedirect());
+}
 await writeRoute('letters', renderLettersPage());
-await writeRoute('guide', renderGuide('/guide/'));
-await writeRoute('install', renderGuide('/install/'));
+await writeRoute('guide', renderGuide('/guide/', openFeedItems));
+await writeRoute('install', renderGuide('/install/', openFeedItems));
 await writeRoute('code-video', renderCodeVideoPage(openFeedItems));
 
-const canonicalPaths = ['/', '/features/', '/library/', '/resources/', '/code-video/', '/letters/', '/guide/', '/install/'];
+const canonicalPaths = ['/', '/features/', '/code-video/', '/letters/', '/guide/', '/install/'];
 for (const lesson of lessons) {
   const lessonPath = `/lessons/${lesson.slug}/`;
   await writeRoute(join('lessons', lesson.slug), renderLessonPage(lesson, lessonPath));

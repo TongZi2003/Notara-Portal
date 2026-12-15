@@ -217,7 +217,7 @@
     }
   }
 
-  // 3. Public Learning Sets Hub Catalog (`/library/` & `/resources/`)
+  // 3. Sample bookshelf filter
   const catalogRoot = document.querySelector('[data-catalog-root]');
   if (catalogRoot) {
     const filterBtns = Array.from(catalogRoot.querySelectorAll('[data-filter]'));
@@ -582,24 +582,7 @@
     }
   }
 
-  // 11. Notara Market Plaza Tabs (`scout` / `connectors` / `packs` / `publish`)
-  for (const market of document.querySelectorAll('[data-market-demo]')) {
-    const tabs = Array.from(market.querySelectorAll('[data-market-tab]'));
-    const panels = Array.from(market.querySelectorAll('[data-market-panel]'));
-    for (const tab of tabs) {
-      tab.addEventListener('click', () => {
-        const key = tab.dataset.marketTab;
-        for (const t of tabs) {
-          t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-        }
-        for (const p of panels) {
-          p.hidden = p.dataset.marketPanel !== key;
-        }
-      });
-    }
-  }
-
-  // 12. Open Letters Stationery Switcher (`hs` / `uni`)
+  // 11. Open Letters Stationery Switcher (`hs` / `uni`)
   for (const folio of document.querySelectorAll('[data-letters-demo]')) {
     const tabs = Array.from(folio.querySelectorAll('[data-letter-tab]'));
     const panels = Array.from(folio.querySelectorAll('[data-letter-panel]'));

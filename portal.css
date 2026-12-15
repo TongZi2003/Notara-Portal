@@ -2406,6 +2406,24 @@ a {
   color: var(--ink-secondary);
 }
 
+#course-downloads {
+  margin-top: 12px;
+}
+
+#course-downloads summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+#course-downloads p {
+  margin-top: 8px;
+}
+
+#course-downloads a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 .ledger-note {
   margin-top: 10px !important;
   font-family: var(--font-mono);
