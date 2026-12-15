@@ -426,7 +426,8 @@ function renderLibraryPage(currentPath, courses) {
     <h2>可下载的学习集</h2>
     ${courses.map(p=>`<article id="${esc(p.id)}"><div><h3>${esc(p.title)}</h3>
       ${p.tags?.includes('视频同款') && releasedDemoSlugs[p.id] ? `<p>产品视频配套学习集 · <a href="/code-video/#${esc(p.id)}">在线体验互动微课 →</a></p>` : ''}
-      <p>v${esc(p.version)}${p.cardCount?' · '+p.cardCount+' 张知识卡':''}</p>
+      <p>v${esc(p.version)}${p.cardCount?' · '+p.cardCount+' 张卡片':''}</p>
+      ${p.labCount === 0 && p.description ? `<p>${esc(p.description)}</p>` : ''}
       ${p.prerequisites.length?`<p>先修：${esc(p.prerequisites.join('；'))}</p>`:''}</div>
       <a class="btn-quiet" href="/feeds/open-labs/${esc(p.bundleUrl.slice(2))}" aria-label="下载《${esc(p.title)}》" download>下载课程包 ↓</a></article>`).join('')}
   </section>`;

@@ -372,6 +372,58 @@
       "bundleUrl": "./bundles/hs-math-absolute-value.1.1.0.notara-pack.json",
       "bundleSha256": "c77b0ea5c040ee1e57cb596878e57008f56ee8405162ea739ff2c377a01a7e51",
       "bundleBytes": 322793
+    },
+    {
+      "id": "higher-algebra-quadratic-classes",
+      "version": "1.0.0",
+      "subjectKey": "higher-algebra-quadratic-classes",
+      "entryPath": "00-课程.md",
+      "title": "高等代数·二次型与矩阵合同（整课版）",
+      "description": "每讲约一小时，四至五题接着做。九讲从二次型换元到合同判据、正定性与参数，另有一堂独立考察、分块选学和向量与秩的回补课。可从单题或单个证明方向开始。",
+      "subject": "高等代数",
+      "stage": "大学",
+      "prerequisites": [
+        "实数运算和行列式的基本性质；区分实、复数域时用到复数开方"
+      ],
+      "chapters": [
+        "第一部分 · 从换元到合同",
+        "第二部分 · 矩阵合同的证明",
+        "第三部分 · 正定、半正定与参数",
+        "独立考察",
+        "选学与回补"
+      ],
+      "tags": [
+        "高等代数",
+        "矩阵合同",
+        "二次型",
+        "正定性",
+        "期末复习"
+      ],
+      "packMode": "full",
+      "accessTier": "free",
+      "creditCost": 0,
+      "priceCny": 0,
+      "requiresAccount": false,
+      "updatedAt": "2026-12-15",
+      "updateCadence": "大学数学 · 高等代数专题",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-15",
+          "tag": "整课版",
+          "highlights": [
+            "9 讲正课、1 堂独立考察、2 堂选学与回补。共 47 张知识与方法卡、49 道习题。",
+            "想练合同条件的证明，可直接从第 5 讲第 2 题开始。"
+          ]
+        }
+      ],
+      "markdownCount": 110,
+      "cardCount": 96,
+      "codeCount": 0,
+      "labCount": 0,
+      "bundleUrl": "./bundles/higher-algebra-quadratic-classes.1.0.0.notara-pack.json",
+      "bundleSha256": "a04d0a88de7008ae7cc0b302dc420510dfc274ac3c87473f26fa3eec1b0e16da",
+      "bundleBytes": 230842
     }
   ]
 }
