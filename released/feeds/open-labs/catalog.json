@@ -259,27 +259,32 @@
     },
     {
       "id": "hs-math-functions-mastery",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "subjectKey": "hs-math-functions",
       "entryPath": "00-课程.md",
-      "title": "高一数学 · 函数与基本初等函数中难题攻坚",
-      "description": "面向高一必修第一册的函数中难题公开学习集，按 7 阶 19 讲编排 37 张概念方法与误区卡、16 道配宣纸分步演示的典型例题和 107 道分级练习（含 63 个可拖动参数或逐步构图的内嵌交互图），支持免登录订阅与无损合入本地书房。",
-      "subject": "高中数学 · 必修第一册函数综合（19 讲 7 阶）",
+      "title": "高一函数·中难题突破课",
+      "description": "适合学过函数基础、遇到综合题却不知道从哪里下手的高一学生。23 讲、7 次独立验收，配 99 道课堂练习、28 道验收题和 20 道按需选做的补充题。每讲约一小时，可从薄弱处开始。",
+      "subject": "高中数学 · 函数与基本初等函数",
       "stage": "高中",
       "prerequisites": [
         "集合与常用逻辑用语、一元二次方程与基本不等式、一次与二次函数基础图像"
       ],
       "chapters": [
-        "第一至三阶（第 1–10 讲）：定义域值域、分段与动轴二次、单调奇偶对称与周期",
-        "第四至七阶（第 11–19 讲）：幂指对运算图像比大小、分段嵌套零点、双量词与含参最值"
+        "第一部分 · 输入与取值",
+        "第二部分 · 图像上的位置",
+        "第三部分 · 从局部推到整体",
+        "第四部分 · 从最值到根的分布",
+        "第五部分 · 比较与证明",
+        "第六部分 · 复合与参数",
+        "第七部分 · 全区间约束与最优界"
       ],
       "tags": [
-        "免费试用",
         "高中数学",
         "高一函数",
-        "必修第一册",
-        "参数图像",
-        "不覆盖原笔记"
+        "中难题",
+        "图像与性质",
+        "参数问题",
+        "独立验收"
       ],
       "recommendedClub": {
         "defaultTeacherKey": "teacher-shirakawa",
@@ -290,9 +295,19 @@
       "creditCost": 0,
       "priceCny": 0,
       "requiresAccount": false,
-      "updatedAt": "2026-12-03",
-      "updateCadence": "高一数学开放源 · 按必修第一册专题整理",
+      "updatedAt": "2026-12-16",
+      "updateCadence": "高中数学 · 高一函数专题",
       "changelog": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-16",
+          "tag": "中难题突破课",
+          "highlights": [
+            "按 7 个部分重编为 23 讲和 7 次独立验收，包含 55 张知识卡、56 张方法卡和 94 个互动图解。",
+            "共 147 道题，包括 8 道方法训练和 12 道迁移变式。打开对应讲义的「补充练习」按需选做。",
+            "下载新版会创建新的学习集，原有笔记和进度保留在旧学习集中。"
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-03",
@@ -311,13 +326,13 @@
           ]
         }
       ],
-      "markdownCount": 169,
-      "cardCount": 160,
+      "markdownCount": 290,
+      "cardCount": 258,
       "codeCount": 0,
-      "labCount": 16,
-      "bundleUrl": "./bundles/hs-math-functions-mastery.1.1.0.notara-pack.json",
-      "bundleSha256": "258966b3a9c705f3942cf8eec4be09ad716cb9975276f33b8fe73ab21e4b1721",
-      "bundleBytes": 2362042
+      "labCount": 94,
+      "bundleUrl": "./bundles/hs-math-functions-mastery.2.0.0.notara-pack.json",
+      "bundleSha256": "068ceb517fb835e80806eaf369696f235fdb21dfbda1c1a65ac6c3a3604942da",
+      "bundleBytes": 2182555
     },
     {
       "id": "hs-math-absolute-value",
