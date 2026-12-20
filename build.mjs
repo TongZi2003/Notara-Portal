@@ -35,15 +35,15 @@ const vendorAssetsDir = join(rootDir, 'vendor-assets');
 const isStandalone = existsSync(vendorAssetsDir);
 const distDir = join(rootDir, 'dist');
 
-const WIN_INSTALLER_SIZE_LABEL = '约 451 MB';
+const WIN_INSTALLER_SIZE_LABEL = '约 462 MB';
 const WIN_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.16/Notara-PersonalAgent-0.1.0-preview.16-x64-Setup.exe';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.17/Notara-PersonalAgent-0.1.0-preview.17-x64-Setup.exe';
 const DESKTOP_RELEASE_PAGE_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.16';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.17';
 const DESKTOP_ISSUES_URL = 'https://github.com/TongZi2003/Notara-Desktop-Releases/issues';
-const MAC_INSTALLER_SIZE_LABEL = '约 372 MB';
+const MAC_INSTALLER_SIZE_LABEL = '约 383 MB';
 const MAC_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.16/Notara-PersonalAgent-0.1.0-preview.16-arm64.dmg';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.17/Notara-PersonalAgent-0.1.0-preview.17-arm64.dmg';
 
 function pageShell({ title, description, currentPath, body, appPage = false }) {
   const isFeatures = currentPath === '/features/' || currentPath.startsWith('/features');
@@ -593,10 +593,10 @@ function renderGuide(currentPath, catalogItems) {
   const body = `
     <div class="wrap">
       <header class="page-header">
-        <p class="section-rubric">Beta 6 桌面版下载与上手指南</p>
-        <h1>将课本、讲义与错题放进本地电脑，搭建长期连贯的自习空间。</h1>
+        <p class="section-rubric">Beta 7 · v0.1.0-preview.17</p>
+        <h1>下载 Notara 桌面版</h1>
         <p>
-          当前版本为公开测试版（Beta 6 · v0.1.0-preview.16）。安装后无需注册账号，在本地填入你自己的模型 API 密钥或已有模型订阅即可开始使用；也可以直接注册 Notara 账号领取新手积分，在课程广场试读与下载公开学科学习集，或直接拖入学校的 PDF 讲义、试卷和随堂笔记进行整理。
+          升级前请先退出 Notara，再安装完整新版。学习集和课堂记录无需搬动。
         </p>
         <div style="margin-top:16px;">
           <a class="btn-quiet" href="/features/">先看图文功能与上手说明 →</a>
@@ -606,18 +606,18 @@ function renderGuide(currentPath, catalogItems) {
       <section id="download">
         <div class="download-grid">
           <div class="download-card download-card--featured">
-            <span class="download-card-tag">Windows · 10 / 11 (64-bit) · Beta 6 开放下载</span>
-            <h2>Notara 桌面端 for Windows</h2>
-            <p>支持 Windows 10 / 11（64 位）。升级前先退出 Notara，沿用原安装位置和 Windows 默认临时目录；学习集不用搬动。覆盖安装可能需要十余分钟。</p>
+            <span class="download-card-tag">Windows 10 / 11 · x64</span>
+            <h2>Windows 版</h2>
+            <p>运行安装程序，沿用原安装位置和 Windows 默认临时目录。覆盖安装可能需要十余分钟。</p>
             <div class="download-card-actions">
               <a class="btn-primary" href="${WIN_INSTALLER_URL}" rel="noopener" data-download-win>下载 Windows 版（${WIN_INSTALLER_SIZE_LABEL}）</a>
             </div>
           </div>
 
           <div class="download-card download-card--featured">
-            <span class="download-card-tag">macOS · Apple Silicon · Beta 6 开放下载</span>
-            <h2>Notara 桌面端 for macOS</h2>
-            <p>支持 macOS 13 及以上（Apple 芯片）。内置全套看卷渲染与离线字体；暂时使用 Intel Mac 或还没准备下载的同学，可先免登录体验 <a href="/first-lesson/" style="color:var(--umber-deep);text-decoration:underline;">1:1 在线实景课堂</a>。</p>
+            <span class="download-card-tag">macOS 13 及以上 · Apple Silicon</span>
+            <h2>Mac 版</h2>
+            <p>打开磁盘映像，将 Notara 拖入「应用程序」。使用 Intel Mac 的同学可以先<a href="/first-lesson/" style="color:var(--umber-deep);text-decoration:underline;">体验在线样课</a>。</p>
             <div class="download-card-actions">
               <a class="btn-primary" href="${MAC_INSTALLER_URL}" rel="noopener" data-download-mac>下载 macOS 版（${MAC_INSTALLER_SIZE_LABEL}）</a>
             </div>
@@ -626,29 +626,29 @@ function renderGuide(currentPath, catalogItems) {
 
         <div class="install-notes-sheet" style="margin-bottom:24px;">
           <div class="install-notes-head">
-            <h3>Beta 6（v0.1.0-preview.16）新变化一览</h3>
+            <h3>Beta 7 有哪些变化？</h3>
             <a class="btn-quiet" href="${DESKTOP_RELEASE_PAGE_URL}" target="_blank" rel="noopener">完整发布说明 ↗</a>
           </div>
           <div class="install-notes-grid">
             <div class="install-note-item">
-              <h4>「国誉作业本」主题与互动答题卡</h4>
-              <p>新增淡蓝点线活页主题与双栏线圈书脊；考察课支持页面内互动答题、粘贴题图、离线所见即所得公式编辑与矢量鼠标手写草稿板。</p>
+              <h4>从一道题开始上课</h4>
+              <p>带着题卡或讲义直接提问，在课堂里操作互动图。想系统复习时，每讲的资料和练习都在同一份课程单里。</p>
             </div>
             <div class="install-note-item">
-              <h4>打开直达书房，开放注册领积分</h4>
-              <p>启动默认进入「我的书房」，总管可直接新建学科学习集并套用 7 套学科指引模板；支持免登录使用，也可开放注册领取新手积分或用兑换码在课程广场下载公开学习集。</p>
+              <h4>把订正排进日历</h4>
+              <p>补漏和订正可以跟在原来的讲次下。定好日期后，在书房日历里就能看到各科安排。</p>
             </div>
             <div class="install-note-item">
-              <h4>默认温和主讲、折叠来信与画布缩略图</h4>
-              <p>新建学习集默认由温和耐心的「澄乃姐姐」主讲；跨对话与子任务来信默认单行折叠，白板文件支持缩略脑图预览与原定位直达。</p>
+              <h4>按章节看图谱、刷卡</h4>
+              <p>选中一章，先看知识点和方法之间的联系，再展开相关习题。复习时也能只刷这一章。</p>
             </div>
           </div>
         </div>
 
         <div class="install-notes-sheet">
           <div class="install-notes-head">
-            <h3>安装放行、接模型与省钱配置说明</h3>
-            <span>面向 Beta 6 用户（macOS Apple Silicon / Windows 64 位）</span>
+            <h3>安装与激活</h3>
+            <span>macOS 与 Windows</span>
           </div>
           <div class="install-notes-grid">
             <div class="install-note-item">
@@ -656,8 +656,8 @@ function renderGuide(currentPath, catalogItems) {
               <p><strong>macOS</strong>：将 Notara.app 拖入「应用程序」。此 Beta 版采用临时签名、未经公证；若系统提示无法验证开发者，请确认是从本页下载，再查看「系统设置 → 隐私与安全性」中的提示。<br><strong>Windows</strong>：安装包未使用商业代码签名，首次打开可能看到 SmartScreen 提示。若使用学校或单位管理的电脑，请联系管理员。</p>
             </div>
             <div class="install-note-item">
-              <h4>2. 怎么搭配模型更省钱又够用</h4>
-              <p>免注册即可离线使用，安装后可在设置中填入你自己的 API 密钥（支持 DeepSeek、Claude、OpenAI、Gemini 等）或已有模型订阅；也可直接注册 Notara 账号领取新手积分或使用兑换码下载课程广场学习集。日常建议让讲课老师使用主力推理模型，把后台拆分 PDF 与分片建卡的工作员设为价格更低、带「视觉」标识的多模态模型，能省下大半整理开销。</p>
+              <h4>2. 如何使用激活码</h4>
+              <p>登录后，打开「订阅中心 → 兑换码」激活套餐。官方 AI 仅向获邀账号开放。也可以免登录接入自己的 API 或服务商订阅，不扣 Notara 积分。</p>
             </div>
             <div class="install-note-item">
               <h4>3. 遇到异常或报错如何导出脱敏诊断</h4>
@@ -719,7 +719,7 @@ function renderFeaturesPage() {
   const body = `
     <div class="wrap">
       <header class="page-header">
-        <p class="section-rubric">功能与使用说明 · Beta 6</p>
+        <p class="section-rubric">功能与使用说明 · Beta 7</p>
         <h1>Notara 桌面端功能与日常使用指南。</h1>
         <p>
           结合桌面端实景截图，逐项说明「个人学习助手」平时如何替你整理资料、安排互动课堂与跟踪复习进度。无论是初次上手配置，还是查看具体功能的操作方式，都可以在下方按章节直接查阅。
@@ -888,7 +888,7 @@ function renderFeaturesPage() {
           <p>下载对应系统的安装包后五分钟内即可完成模型配置开始使用；如果暂时不便安装，也可以先免登录打开网页端 1:1 实景课堂体验完整交互。</p>
         </div>
         <div class="feature-cta-actions">
-          <a class="btn-primary" href="/guide/#download">前往下载 Beta 6 安装包</a>
+          <a class="btn-primary" href="/guide/#download">前往下载 Beta 7 安装包</a>
           <a class="btn-quiet" href="/first-lesson/">免登录试一课实景课堂 →</a>
         </div>
       </section>
@@ -897,7 +897,7 @@ function renderFeaturesPage() {
 
   return pageShell({
     title: '功能与使用说明 · Notara',
-    description: '围绕个人学习助手、互动课堂与智能笔记本的 Notara Beta 6 桌面端图文使用指南：资料合并、分步讲解、动态微课、交互白板、间隔复习课与日常六大问题对照。',
+    description: '围绕个人学习助手、互动课堂与智能笔记本的 Notara Beta 7 桌面端图文使用指南：资料合并、分步讲解、动态微课、交互白板、间隔复习课与日常六大问题对照。',
     currentPath: '/features/',
     body,
   });
