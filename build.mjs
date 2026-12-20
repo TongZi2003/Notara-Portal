@@ -661,7 +661,7 @@ function renderGuide(currentPath, catalogItems) {
             </div>
             <div class="install-note-item">
               <h4>3. 遇到异常或报错如何导出脱敏诊断</h4>
-              <p>如果在使用过程中遇到界面卡顿或任务报错，可在「设置 → 系统与更新 → 问题反馈与诊断」中点击<strong>「导出脱敏诊断」</strong>。系统会自动剔除你的 API 密钥与个人笔记正文，只生成包含运行状态摘要的 JSON 文件，方便发送到内测群或 <a href="${DESKTOP_ISSUES_URL}" target="_blank" rel="noopener">桌面版 Issues ↗</a> 协助排查。</p>
+              <p>遇到卡顿或报错时，打开「设置 → 通用」，在「运行环境与版本」中点击<strong>「导出诊断包」</strong>。核对文件后，可连同出错前的操作步骤一起发到内测群或 <a href="${DESKTOP_ISSUES_URL}" target="_blank" rel="noopener">桌面版 Issues ↗</a> 协助排查。</p>
             </div>
           </div>
         </div>
