@@ -37,13 +37,13 @@ const distDir = join(rootDir, 'dist');
 
 const WIN_INSTALLER_SIZE_LABEL = '约 462 MB';
 const WIN_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.20/Notara-PersonalAgent-0.1.0-preview.20-x64-Setup.exe';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.21/Notara-PersonalAgent-0.1.0-preview.21-x64-Setup.exe';
 const DESKTOP_RELEASE_PAGE_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.20';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.21';
 const DESKTOP_ISSUES_URL = 'https://github.com/TongZi2003/Notara-Desktop-Releases/issues';
 const MAC_INSTALLER_SIZE_LABEL = '约 383 MB';
 const MAC_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.20/Notara-PersonalAgent-0.1.0-preview.20-arm64.dmg';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.21/Notara-PersonalAgent-0.1.0-preview.21-arm64.dmg';
 
 // The same pre-paint script, identity and controls serve both the landing page
 // and the static guides. The interactive home tabs keep their local handlers.
@@ -628,10 +628,10 @@ function renderGuide(currentPath, catalogItems) {
     <div class="wrap">
       <section id="download">
         <header class="page-header download-intro">
-          <p class="section-rubric">Beta 8 修订版 · v0.1.0-preview.20</p>
+          <p class="section-rubric">Beta 8 · 复习更新 · v0.1.0-preview.21</p>
           <h1>下载 <span>Notara</span> 桌面版</h1>
-          <p>学科导师会结合每次课堂的作答，和你一起判断接下来该学什么。<a class="inline-link" href="/features/">查看功能 →</a></p>
-          <p id="beta8-upgrade"><strong>已安装 Beta 8（v0.1.0-preview.19）？</strong>在「设置 → 通用 → 运行环境与版本」检查更新，下载约 10 MB 的热更新，重启应用即可，无需重装。</p>
+          <p>在「计划 → 复习」里，分开看上次怎么做的、下次什么时候复习。<a class="inline-link" href="/features/">查看功能 →</a></p>
+          <p id="beta8-upgrade"><strong>已安装 Notara？</strong>更新到此版需要新的安装包。请先退出 Notara，再覆盖安装。</p>
         </header>
         <div class="download-grid">
           <div class="download-card">
@@ -654,26 +654,26 @@ function renderGuide(currentPath, catalogItems) {
         </div>
 
         <div class="upgrade-advice">
-          <p>首次安装或使用更早的版本，请选上方安装包，内置同样的学科导师改进。覆盖安装前请退出 Notara，原学习集和课堂记录会保留。</p>
+          <p>首次安装和升级使用相同的安装包。覆盖安装会保留原学习集和课堂记录。</p>
         </div>
 
         <div class="install-notes-sheet">
           <div class="install-notes-head">
-            <h3>Beta 8 修订版有哪些变化？</h3>
+            <h3>这次复习有哪些变化？</h3>
             <a class="btn-quiet" href="${DESKTOP_RELEASE_PAGE_URL}" target="_blank" rel="noopener">完整发布说明 ↗</a>
           </div>
           <div class="install-notes-grid">
             <div class="install-note-item">
-              <h4>收课时理清本讲表现</h4>
-              <p>正式收课时，课堂老师会总结讲到哪里、哪些题是你独立做出来的、哪些地方还要订正。</p>
+              <h4>看清上次是怎么做的</h4>
+              <p>题卡分别显示独立做对、提示后做对或讲解后完成，下次复习日期另列。</p>
             </div>
             <div class="install-note-item">
-              <h4>课程统筹跟进整门课</h4>
-              <p>课程统筹会对照你的目标和历次课堂表现，说明哪些卡点值得先补，哪些可以留到后面再看。</p>
+              <h4>先刷到期卡，也能整章自测</h4>
+              <p>默认只刷已到期的卡；想提前练，可以按章自测，或切到「全部」查看未到期和未排期的卡。</p>
             </div>
             <div class="install-note-item">
-              <h4>下一讲接着检验</h4>
-              <p>下一讲的老师可以接着看你能否独立完成上次还需要帮助的那一步，不用从头再讲一遍。</p>
+              <h4>课堂作答接到复习</h4>
+              <p>老师课后按实际作答逐题登记。未做或还需核实的题，不会被当成做错，也不会改动原排期。</p>
             </div>
           </div>
         </div>
@@ -921,7 +921,7 @@ function renderFeaturesPage() {
           <p>下载对应系统的安装包后五分钟内即可完成模型配置开始使用；如果暂时不便安装，也可以先免登录打开网页端 1:1 实景课堂体验完整交互。</p>
         </div>
         <div class="feature-cta-actions">
-          <a class="btn-primary" href="/guide/#download">下载 Beta 8 修订版</a>
+          <a class="btn-primary" href="/guide/#download">下载 Notara 桌面版</a>
           <a class="btn-quiet" href="/first-lesson/">免登录试一课实景课堂 →</a>
         </div>
       </section>
