@@ -37,13 +37,13 @@ const distDir = join(rootDir, 'dist');
 
 const WIN_INSTALLER_SIZE_LABEL = '约 462 MB';
 const WIN_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.18/Notara-PersonalAgent-0.1.0-preview.18-x64-Setup.exe';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.19/Notara-PersonalAgent-0.1.0-preview.19-x64-Setup.exe';
 const DESKTOP_RELEASE_PAGE_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.18';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.19';
 const DESKTOP_ISSUES_URL = 'https://github.com/TongZi2003/Notara-Desktop-Releases/issues';
 const MAC_INSTALLER_SIZE_LABEL = '约 383 MB';
 const MAC_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.18/Notara-PersonalAgent-0.1.0-preview.18-arm64.dmg';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.19/Notara-PersonalAgent-0.1.0-preview.19-arm64.dmg';
 
 function pageShell({ title, description, currentPath, body, appPage = false }) {
   const isFeatures = currentPath === '/features/' || currentPath.startsWith('/features');
@@ -593,10 +593,10 @@ function renderGuide(currentPath, catalogItems) {
   const body = `
     <div class="wrap">
       <header class="page-header">
-        <p class="section-rubric">Beta 7 修订版 · v0.1.0-preview.18</p>
+        <p class="section-rubric">Beta 8 · v0.1.0-preview.19</p>
         <h1>下载 Notara 桌面版</h1>
         <p>
-          修复了「麦穗黄白」主题下操作互动图后无法追问的问题。请先退出 Notara，再覆盖安装。学习集和课堂记录无需搬动。
+          现在可以分别设置对话和阅读字体，已兑换的课包也能单独下载新版。请退出 Notara 后覆盖安装，原学习集和课堂记录会保留。
         </p>
         <div style="margin-top:16px;">
           <a class="btn-quiet" href="/features/">先看图文功能与上手说明 →</a>
