@@ -37,13 +37,13 @@ const distDir = join(rootDir, 'dist');
 
 const WIN_INSTALLER_SIZE_LABEL = '约 462 MB';
 const WIN_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.19/Notara-PersonalAgent-0.1.0-preview.19-x64-Setup.exe';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.20/Notara-PersonalAgent-0.1.0-preview.20-x64-Setup.exe';
 const DESKTOP_RELEASE_PAGE_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.19';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.20';
 const DESKTOP_ISSUES_URL = 'https://github.com/TongZi2003/Notara-Desktop-Releases/issues';
 const MAC_INSTALLER_SIZE_LABEL = '约 383 MB';
 const MAC_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.19/Notara-PersonalAgent-0.1.0-preview.19-arm64.dmg';
+  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.20/Notara-PersonalAgent-0.1.0-preview.20-arm64.dmg';
 
 function pageShell({ title, description, currentPath, body, appPage = false }) {
   const isFeatures = currentPath === '/features/' || currentPath.startsWith('/features');
@@ -593,10 +593,10 @@ function renderGuide(currentPath, catalogItems) {
   const body = `
     <div class="wrap">
       <header class="page-header">
-        <p class="section-rubric">Beta 8 · v0.1.0-preview.19</p>
+        <p class="section-rubric">Beta 8 修订版 · v0.1.0-preview.20</p>
         <h1>下载 Notara 桌面版</h1>
         <p>
-          现在可以分别设置对话和阅读字体，已兑换的课包也能单独下载新版。请退出 Notara 后覆盖安装，原学习集和课堂记录会保留。
+          「课程统筹」现在会结合几节课的实际作答，和你一起判断接下来该学什么。
         </p>
         <div style="margin-top:16px;">
           <a class="btn-quiet" href="/features/">先看图文功能与上手说明 →</a>
@@ -604,6 +604,12 @@ function renderGuide(currentPath, catalogItems) {
       </header>
 
       <section id="download">
+        <p id="beta8-upgrade" style="margin:28px 0 0;line-height:1.8;">
+          <strong>已安装 Beta 8（v0.1.0-preview.19）？</strong>在「设置 → 通用 → 运行环境与版本」检查更新，下载约 10 MB 的热更新，重启应用即可，无需重装。
+        </p>
+        <p style="margin:8px 0 0;line-height:1.8;">
+          首次安装或使用更早的版本，请下载下方安装包，内置同样的学科导师改进。覆盖安装前请退出 Notara，原学习集和课堂记录会保留。
+        </p>
         <div class="download-grid">
           <div class="download-card download-card--featured">
             <span class="download-card-tag">Windows 10 / 11 · x64</span>
@@ -626,21 +632,21 @@ function renderGuide(currentPath, catalogItems) {
 
         <div class="install-notes-sheet" style="margin-bottom:24px;">
           <div class="install-notes-head">
-            <h3>Beta 7 有哪些变化？</h3>
+            <h3>Beta 8 修订版有哪些变化？</h3>
             <a class="btn-quiet" href="${DESKTOP_RELEASE_PAGE_URL}" target="_blank" rel="noopener">完整发布说明 ↗</a>
           </div>
           <div class="install-notes-grid">
             <div class="install-note-item">
-              <h4>从一道题开始上课</h4>
-              <p>带着题卡或讲义直接提问，在课堂里操作互动图。想系统复习时，每讲的资料和练习都在同一份课程单里。</p>
+              <h4>收课时理清本讲表现</h4>
+              <p>正式收课时，课堂老师会总结讲到哪里、哪些题是你独立做出来的、哪些地方还要订正。</p>
             </div>
             <div class="install-note-item">
-              <h4>把订正排进日历</h4>
-              <p>补漏和订正可以跟在原来的讲次下。定好日期后，在书房日历里就能看到各科安排。</p>
+              <h4>课程统筹跟进整门课</h4>
+              <p>课程统筹会对照你的目标和历次课堂表现，说明哪些卡点值得先补，哪些可以留到后面再看。</p>
             </div>
             <div class="install-note-item">
-              <h4>按章节看图谱、刷卡</h4>
-              <p>选中一章，先看知识点和方法之间的联系，再展开相关习题。复习时也能只刷这一章。</p>
+              <h4>下一讲接着检验</h4>
+              <p>下一讲的老师可以接着看你能否独立完成上次还需要帮助的那一步，不用从头再讲一遍。</p>
             </div>
           </div>
         </div>
