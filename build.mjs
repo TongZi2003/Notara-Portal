@@ -49,7 +49,7 @@ const MAC_INSTALLER_URL =
 // and the static guides. The interactive home tabs keep their local handlers.
 const appearance = await readFile(join(rootDir, 'appearance.js'), 'utf8');
 const siteHead = `<meta name="theme-color" content="#f7f4ee">
-  <link rel="preload" href="/assets/fonts/wenkai-home.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/wenkai-home.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">
   <script>${appearance}</script>`;
 const lamp = `<button type="button" class="lamp-btn" id="themeBtn">
   <span class="lamp-dot"></span>
@@ -1197,13 +1197,12 @@ for (const imgFile of await readdir(screensSrcDir)) {
     await writeFile(join(distDir, 'screens', imgFile), await readFile(join(screensSrcDir, imgFile)));
   }
 }
-await writeFile(
-  join(distDir, 'real-library-frame.html'),
-  (await readFile(join(rootDir, 'real-library-frame.html'), 'utf8'))
-    .replaceAll('/notara/personal-agent/fonts/wenkai.woff2', '/assets/fonts/wenkai.woff2')
-    .replace('</style>', () => subsetFaces({ ...regular, ...library }, '100 900') + '</style>'),
-  'utf8'
-);
+const libraryFrame = (await readFile(join(rootDir, 'real-library-frame.html'), 'utf8'))
+  .replaceAll('/notara/personal-agent/fonts/wenkai.woff2', '/assets/fonts/wenkai.woff2')
+  .replace('</style>', () => subsetFaces({ ...regular, ...library }, '100 900') + '</style>');
+// Avoid the ESA .html redirect on scroll; keep the existing public URL working.
+await writeRoute('graph', libraryFrame);
+await writeFile(join(distDir, 'real-library-frame.html'), libraryFrame);
 
 // 4. Generate seamless 640x640 Retina raking-light parchment relief texture (#ece7dc base)
 await writeFile(join(distDir, 'assets/parchment-tile.png'), generateParchmentPngBuffer(640));
@@ -1211,17 +1210,21 @@ await writeFile(join(distDir, 'assets/parchment-tile.png'), generateParchmentPng
 const openFeedItems = await copyReleasedCourses(distDir);
 
 // 5. Write portal CSS, study JS & all static HTML routes
+const siteCss = (await readFile(join(rootDir, 'site.css'), 'utf8')) + subsetFaces(regular, 400);
+// The landing page needs only the Notara wordmark from Newsreader. Keep the
+// original variable face on other routes, where it also sets editorial copy.
+const wordmark = await readFile(join(webfonts, 'newsreader-brand.woff2'), 'base64');
+const homeCss = siteCss.replace('/assets/fonts/NewsreaderVariable.woff2', 'data:font/woff2;base64,' + wordmark);
 const homeV2Html = (await readFile(join(rootDir, 'home-v2.html'), 'utf8'))
-  .replace('__SITE_HEAD__', () => siteHead + '\n  <link rel="stylesheet" href="/site.css">')
+  .replace('__SITE_HEAD__', () => siteHead + '\n  <style>' + homeCss + '</style>')
   .replace('__SITE_HEADER__', () => masthead({ home: true }))
   .replaceAll('__MAC_INSTALLER_URL__', MAC_INSTALLER_URL)
   .replaceAll('__WIN_INSTALLER_URL__', WIN_INSTALLER_URL)
   .replaceAll('__MAC_INSTALLER_SIZE_LABEL__', MAC_INSTALLER_SIZE_LABEL)
   .replaceAll('__WIN_INSTALLER_SIZE_LABEL__', WIN_INSTALLER_SIZE_LABEL)
   .replaceAll('__DESKTOP_RELEASE_PAGE_URL__', DESKTOP_RELEASE_PAGE_URL);
-const siteCss = await readFile(join(rootDir, 'site.css'), 'utf8');
 const portalCss = await readFile(join(rootDir, 'portal.css'), 'utf8');
-await writeFile(join(distDir, 'site.css'), siteCss + subsetFaces(regular, 400));
+await writeFile(join(distDir, 'site.css'), siteCss);
 await writeFile(join(distDir, 'portal.css'), portalCss + subsetFaces(emphasis, 600));
 await writeFile(join(distDir, 'study.mjs'), await readFile(join(rootDir, 'study.mjs'), 'utf8'), 'utf8');
 await writeFile(join(distDir, 'index.html'), homeV2Html, 'utf8');

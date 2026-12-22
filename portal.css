@@ -2973,3 +2973,204 @@ main [id] { scroll-margin-top: 84px; }
 .public-editions h3 { margin: 0 0 4px; font-size: 18px; }
 .public-editions p { margin: 2px 0; color: var(--ink-secondary); font-size: 14px; }
 .public-editions .btn-quiet { white-space: nowrap; }
+
+/* Portal inner pages. #main and the public-page markers are deliberately
+   required: the landing page (#top) and its embedded workspace are separate. */
+@media (max-width: 460px) {
+  /* A narrow ribbon still has room for the full lesson title and next link. */
+  #main > .app-showcase-topbar .app-showcase-topbar-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding-block: 8px 10px;
+  }
+
+  #main > .app-showcase-topbar .app-showcase-topbar-inner > div {
+    display: contents !important; /* Overrides the inline flex on the title group. */
+  }
+
+  #main > .app-showcase-topbar .app-showcase-topbar-inner > div:first-child > span:nth-child(2) {
+    display: none; /* The desktop pipe is only a separator. */
+  }
+
+  #main > .app-showcase-topbar :is(.app-showcase-topbar-inner > div:first-child > span:last-child, .lesson-nav > a) {
+    grid-column: 1 / -1;
+  }
+
+  #main > .app-showcase-topbar .lesson-nav > a {
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+    text-align: start;
+    color: var(--umber-deep);
+  }
+
+  #main > .app-showcase-topbar .lesson-nav .lamp-btn {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* Book names need two glyphs of width, not nine equally squeezed columns. */
+  #main > .pa-app-window--page .pa-rail,
+  #main > .pa-app-window--page .pa-rail-vaults {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  #main > .pa-app-window--page .pa-rail-vaults {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  #main > .pa-app-window--page .pa-vault-item:not([data-expanded]) {
+    inline-size: max-content;
+    min-inline-size: 36px;
+    flex: none;
+    white-space: nowrap;
+  }
+
+  /* Let the sheet name and conversation tabs take separate lines. */
+  #main > .pa-app-window--page .pa-shell :is(.pa-chat-header, .pa-rightbar-header) {
+    flex: none;
+    height: auto;
+    padding-block: 6px;
+  }
+
+  #main > .pa-app-window--page .pa-chat-header {
+    flex-wrap: wrap;
+  }
+
+  #main > .pa-app-window--page .pa-chat-header .pa-vault-trigger {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-wrap: balance;
+  }
+
+  #main > .pa-app-window--page .pa-vault-trigger > svg,
+  #main > .pa-app-window--page .pa-rtab > svg {
+    flex: none;
+  }
+
+  #main > .pa-app-window--page .pa-chat-header .pa-header-sep {
+    display: none;
+  }
+
+  #main > .pa-app-window--page .pa-chat-tabs {
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+  }
+
+  #main > .pa-app-window--page .pa-chat-tabs .pa-chat-tab {
+    max-width: 100%;
+  }
+
+  #main > .pa-app-window--page .pa-chat-scroll {
+    padding-inline: 14px;
+  }
+
+  /* All three reading tabs remain visible; no sideways swipe to find the board. */
+  #main > .pa-app-window--page .pa-rightbar-tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  #main > .pa-app-window--page .pa-rightbar-tabs .pa-rtab {
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 32px;
+    padding-block: 5px;
+  }
+
+  #main > .pa-app-window--page .pa-rtab-label {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-align: start;
+  }
+
+  #main > .pa-app-window--page .pa-replica-filebar {
+    flex: none;
+    height: auto;
+    padding: 6px 12px;
+    gap: 4px 10px;
+    flex-wrap: wrap;
+  }
+
+  #main > .pa-app-window--page .pa-replica-filepath {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+
+  #main > .pa-app-window--page .pa-replica-fileactions {
+    margin-inline-start: auto;
+  }
+
+  /* The card already has its own inset; don't add a second large gutter. */
+  #main > .pa-app-window--page [data-doc-panel="card"] .pa-structured-scroll {
+    padding-inline: 0;
+  }
+
+  #main .page-header:has(> .features-toc) h1 {
+    text-wrap: pretty;
+  }
+
+  #main .page-header > .features-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  #main .page-header > .features-toc a {
+    min-height: 40px;
+  }
+
+  #main #download .download-card .btn-primary {
+    height: auto;
+    min-height: 48px;
+    padding-block: 8px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  #main #download #beta8-upgrade strong {
+    white-space: normal;
+  }
+
+  #main > .wrap:has(> #download .download-intro) .install-notes-head span {
+    display: inline;
+  }
+
+  /* Give stacked demos room for their controls: the inline 472px desktop
+     height otherwise leaves a second vertical scroll inside the page. */
+  #main > .wrap:has(> .page-header > .demo-source) .demo-frame > iframe:is(
+    [src$="/secant-to-tangent.html"], [src$="/eigen-geometry.html"], [src$="/elementary-functions.html"]
+  ) {
+    min-height: 820px;
+  }
+
+  #main > .wrap:has(> .page-header > .demo-source) .demo-frame > iframe[src$="/hs-math-functions-mastery.html"] {
+    min-height: 880px;
+  }
+
+  #main > .wrap > section:has(> .letters-standalone-stack) {
+    padding-top: 0 !important; /* The page header already ends with 32px. */
+  }
+
+  #main .letters-standalone-stack .letter-sheet {
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 350px) {
+  /* These four sandboxed players keep the clock on the transport line.
+     Give it the page gutters at phone widths instead of scaling the frame. */
+  #main > .wrap:has(> .page-header > .demo-source) :is(
+    #code-video-secant-to-tangent, #code-video-eigen-geometry,
+    #code-video-elementary-functions, #hs-math-functions-mastery
+  ) > .demo-frame {
+    margin-inline: -18px;
+  }
+}

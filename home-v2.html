@@ -110,6 +110,7 @@
 
     /* Section 01: Authentic Notara Workbench Preview (Graph / Route / Cards) */
     .real-lib-window {
+      position: relative;
       border-radius: 18px; overflow: hidden;
       border: 1px solid var(--line-strong);
       background: var(--bg-card);
@@ -118,6 +119,10 @@
     .real-lib-iframe {
       width: 100%; height: 576px; border: 0; display: block;
       background: var(--bg-app);
+    }
+    .real-lib-window[aria-busy="true"]::before {
+      content: "正在加载知识图谱…"; position: absolute; inset: 0; display: grid; place-items: center;
+      color: var(--ink-3); background: var(--bg-app); pointer-events: none;
     }
     .org-below-grid {
       margin-top: 26px; display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 24px; align-items: stretch;
@@ -1434,7 +1439,7 @@
     }
     @media (max-width: 900px) {
       .two-col, .org-grid, .org-below-grid, .app-window, .m3-split, .m4-grid, .w-panel.active, .skill-layout, .card-grid-2, .more-grid { grid-template-columns: 1fr; }
-      .real-lib-iframe { height: 500px; }
+      .real-lib-iframe { height: 556px; }
       .card-deck.deck-3, .card-deck.deck-2 { height: auto; display: flex; flex-direction: column; gap: 10px; }
       .deck-sizer { display: none; }
       .card-deck .deck-card { position: relative; top: auto !important; transform: none !important; height: auto !important; z-index: auto !important; }
@@ -1444,6 +1449,31 @@
       .app-rail, .m3-chat-pane, .m4-left { border-right: 0; border-bottom: 1px solid var(--line); }
       .app-plan { border-left: 0; border-top: 1px solid var(--line); }
       .film-card, .showcase, .clean-card, .bridge-card { padding: 30px 24px; }
+    }
+    @media (max-width: 640px) {
+      .deck-tab-bar {
+        display: grid; grid-template-columns: auto 1fr auto; gap: 8px;
+        height: auto; padding: 12px 14px;
+      }
+      .deck-tab-left, .deck-tab-right { display: contents; }
+      .deck-layer-tag { grid-area: 1 / 1; }
+      .deck-tab-title { grid-area: 2 / 1 / 3 / -1; white-space: normal; font-size: 15px; line-height: 1.5; }
+      .deck-zoom-btn, .deck-flip-cue { grid-area: 1 / 3; justify-self: end; }
+      .deck-active-cue { grid-area: 1 / 2; }
+      .deck-card[data-depth="0"] .deck-sub-seg { grid-area: 3 / 1 / 4 / -1; }
+      .deck-sub-btn { flex: 1; padding: 8px 4px; font-size: 13px; }
+      .deck-card[data-depth="0"] .deck-zoom-btn { min-height: 32px; font-size: 13px; }
+      .pills[role="tablist"] { display: grid; border-radius: 20px; gap: 3px; }
+      .w-panel.active { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+      .canvas-card { min-width: 0; padding: 12px; }
+      #shmCanvas { height: clamp(150px, 48vw, 250px); }
+      .shot-lightbox { padding: 16px; }
+      .shot-lightbox-bar { align-items: flex-start; }
+      .shot-lightbox-cap { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .shot-lightbox-close { flex: none; }
+      .canvas-card > :first-child { flex-wrap: wrap; gap: 5px 10px; }
+      .slider-row { display: grid; grid-template-columns: 1fr auto; gap: 5px; }
+      .slider-row input { grid-area: 2 / 1 / 3 / -1; width: 100%; min-width: 0; margin: 0; height: 32px; }
     }
   </style>
 </head>
@@ -1509,9 +1539,8 @@
             id="realLibraryFrame"
             class="real-lib-iframe"
             data-real-library="1"
-            src="/real-library-frame.html"
+            data-src="/graph/"
             title="Notara 真实桌面端资料库与知识图谱（数学 · 导数方法）"
-            loading="eager"
           ></iframe>
         </div>
 
@@ -2215,11 +2244,29 @@
         realLibFrame.contentWindow?.postMessage({ type: 'notara-theme', appearance: m }, '*');
       } catch {}
     }
-    if (realLibFrame) {
+    // Start the library ahead of the scroll, or immediately on a direct link.
+    // Keep the frame mounted across theme and tab changes.
+    function loadLibrary() {
+      if (realLibFrame.hasAttribute('src')) return;
+      libraryObserver.disconnect();
+      const shell = realLibFrame.parentElement;
+      shell.setAttribute('aria-busy', 'true');
       realLibFrame.addEventListener('load', () => {
-        syncRealLibraryTheme(root.getAttribute('data-appearance') || 'techo');
-      });
+        syncRealLibraryTheme(root.dataset.appearance);
+        shell.removeAttribute('aria-busy');
+      }, { once: true });
+      const url = new URL(realLibFrame.dataset.src, location.href);
+      if (root.dataset.appearance === 'obsidian') url.searchParams.set('theme', 'obsidian');
+      realLibFrame.src = url.href;
     }
+    const libraryObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) loadLibrary();
+    }, { rootMargin: '640px 0px' });
+    libraryObserver.observe(realLibFrame);
+    if (location.hash === '#s-files') loadLibrary();
+    document.querySelectorAll('a[href="#s-files"]').forEach(link => {
+      link.addEventListener('click', loadLibrary, { once: true });
+    });
 
     function updateThemePreviews() {
       syncRealLibraryTheme(root.dataset.appearance);
@@ -2603,7 +2650,11 @@
             ink3 = cs.getPropertyValue('--ink-3').trim(), acc = cs.getPropertyValue('--accent').trim(),
             amb = cs.getPropertyValue('--amber').trim(), ln = cs.getPropertyValue('--line').trim();
       ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-      const r = Math.min(68, h * 0.30), cx = 92, cy = h * 0.5, waveX = cx + r + 38, waveW = w - waveX - 24;
+      // Keep one full period visible beside the circle even in a narrow card.
+      const r = Math.min(68, h * 0.30, w * 0.18);
+      const cx = r + Math.min(24, w * 0.08), cy = h * 0.5;
+      const waveX = cx + r + Math.min(38, w * 0.10);
+      const waveW = w - waveX - Math.min(24, w * 0.065);
       const deg = Number(shmSlider.value), rad = deg * Math.PI / 180;
       const px = cx + r * Math.cos(rad), py = cy - r * Math.sin(rad);
       // Centerline

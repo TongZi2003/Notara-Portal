@@ -9,4 +9,7 @@ Third-party notices:
 - LXGW WenKai Regular & Medium (vendor-assets/fonts/wenkai*.woff2) and their
   portal subsets (webfonts/*.woff2): SIL Open Font License 1.1. See
   vendor-assets/fonts/wenkai-license.txt.
+- Newsreader and its inline wordmark subset: Copyright 2020 The Newsreader
+  Project Authors (https://github.com/productiontype/Newsreader).
+  SIL Open Font License 1.1 (text in vendor-assets/fonts/wenkai-license.txt).
 - KaTeX (installed via npm during build): MIT License.

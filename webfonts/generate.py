@@ -34,7 +34,7 @@ def ranges(codes):
     return ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in intervals)
 
 
-def make_face(source, groups):
+def make_face(source, groups, prefix="wenkai"):
     faces = {}
     taken = set()
     # Decode each large WOFF2 once, then subset independent copies.
@@ -52,7 +52,7 @@ def make_face(source, groups):
             # FontTools may also retain mirrored punctuation for bidi text.
             if not codes or not codes.issubset(font.getBestCmap()):
                 raise ValueError(f"Unexpected glyph coverage: {label}")
-            file = f"wenkai-{label}.woff2"
+            file = f"{prefix}-{label}.woff2"
             font.flavor = "woff2"
             font.save(OUT / file)
             faces[file] = ranges(codes)
@@ -71,7 +71,8 @@ def main():
         home.update(characters(root / "index.html"))
         for page in [*root.rglob("index.html"), root / "404.html", root / "study.mjs",
                      root / "site.css", root / "portal.css", root / "pa-themes.css"]:
-            site.update(characters(page))
+            if page != root / "graph" / "index.html":
+                site.update(characters(page))
 
     # The embedded library bundles UI strings as JS escapes. Keep long-tail
     # library controls out of the main download; its initial view shares the face.
@@ -80,15 +81,19 @@ def main():
     library = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m[1], 16)), library)
     # Graph labels consist of card titles, progress annotations and step numbers.
     first_view.update("".join(re.findall(r"^title: .+$|（[\u4e00-\u9fff]{1,12}）|[①-⑳]", library, re.M)))
+    # Route badges and breadcrumb arrows are generated at interaction time.
+    graph_chars = {c for c in set(library) if "\u3000" <= c <= "\u9fff" or "\uff01" <= c <= "\uffef"}
+    graph_chars.update("‹›①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳")
     regular = make_face("wenkai.woff2", [
         ("home", home | guide | first_view),
         ("pages", site),
-        ("library", {c for c in set(library) if "\u3000" <= c <= "\u9fff" or "\uff01" <= c <= "\uffef"}),
+        ("library", graph_chars),
     ])
     emphasis = make_face("wenkai-bold.woff2", [
         ("guide-bold", guide),
         ("pages-bold", site),
     ])
+    make_face("NewsreaderVariable.woff2", [("brand", "Notara")], prefix="newsreader")
     frame_file = "wenkai-library.woff2"
     frame_only = {frame_file: regular.pop(frame_file)}
     (OUT / "ranges.json").write_text(
