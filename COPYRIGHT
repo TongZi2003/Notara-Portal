@@ -6,6 +6,7 @@ copy, stylesheets, layout code, and artwork are not licensed for redistribution
 or derivative commercial use.
 
 Third-party notices:
-- LXGW WenKai (vendor-assets/fonts/wenkai.woff2): SIL Open Font License 1.1
-  (see vendor-assets/fonts/wenkai-license.txt).
+- LXGW WenKai Regular & Medium (vendor-assets/fonts/wenkai*.woff2) and their
+  portal subsets (webfonts/*.woff2): SIL Open Font License 1.1. See
+  vendor-assets/fonts/wenkai-license.txt.
 - KaTeX (installed via npm during build): MIT License.

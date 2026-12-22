@@ -49,6 +49,7 @@ const MAC_INSTALLER_URL =
 // and the static guides. The interactive home tabs keep their local handlers.
 const appearance = await readFile(join(rootDir, 'appearance.js'), 'utf8');
 const siteHead = `<meta name="theme-color" content="#f7f4ee">
+  <link rel="preload" href="/assets/fonts/wenkai-home.woff2" as="font" type="font/woff2" crossorigin>
   <script>${appearance}</script>`;
 const lamp = `<button type="button" class="lamp-btn" id="themeBtn">
   <span class="lamp-dot"></span>
@@ -1115,6 +1116,25 @@ const variableFontSrcDir = isStandalone
   ? join(vendorAssetsDir, 'fonts')
   : join(repoRoot, 'notara-core/plugins/client-kit/src/assets/fonts');
 await mkdir(join(distDir, 'assets/fonts'), { recursive: true });
+// Keep full faces for off-corpus text. Later, more specific unicode-range
+// declarations take precedence for the published copy, including the graph.
+const webfonts = join(rootDir, 'webfonts');
+const { regular, emphasis, library } = JSON.parse(await readFile(join(webfonts, 'ranges.json'), 'utf8'));
+function subsetFaces(ranges, weight) {
+  return Object.entries(ranges).map(([file, range]) => `
+@font-face {
+  font-family: "Notara WenKai";
+  src: url("/assets/fonts/${file}") format("woff2");
+  font-style: normal;
+  font-weight: ${weight};
+  font-display: swap;
+  unicode-range: ${range};
+}
+`).join('');
+}
+for (const file of Object.keys({ ...regular, ...emphasis, ...library })) {
+  await writeFile(join(distDir, 'assets/fonts', file), await readFile(join(webfonts, file)));
+}
 for (const font of ['wenkai.woff2', 'wenkai-bold.woff2']) {
   await writeFile(join(distDir, 'assets/fonts', font), await readFile(join(fontSrcDir, font)));
 }
@@ -1179,7 +1199,9 @@ for (const imgFile of await readdir(screensSrcDir)) {
 }
 await writeFile(
   join(distDir, 'real-library-frame.html'),
-  await readFile(join(rootDir, 'real-library-frame.html'), 'utf8'),
+  (await readFile(join(rootDir, 'real-library-frame.html'), 'utf8'))
+    .replaceAll('/notara/personal-agent/fonts/wenkai.woff2', '/assets/fonts/wenkai.woff2')
+    .replace('</style>', () => subsetFaces({ ...regular, ...library }, '100 900') + '</style>'),
   'utf8'
 );
 
@@ -1197,9 +1219,10 @@ const homeV2Html = (await readFile(join(rootDir, 'home-v2.html'), 'utf8'))
   .replaceAll('__MAC_INSTALLER_SIZE_LABEL__', MAC_INSTALLER_SIZE_LABEL)
   .replaceAll('__WIN_INSTALLER_SIZE_LABEL__', WIN_INSTALLER_SIZE_LABEL)
   .replaceAll('__DESKTOP_RELEASE_PAGE_URL__', DESKTOP_RELEASE_PAGE_URL);
-for (const stylesheet of ['site.css', 'portal.css']) {
-  await writeFile(join(distDir, stylesheet), await readFile(join(rootDir, stylesheet)));
-}
+const siteCss = await readFile(join(rootDir, 'site.css'), 'utf8');
+const portalCss = await readFile(join(rootDir, 'portal.css'), 'utf8');
+await writeFile(join(distDir, 'site.css'), siteCss + subsetFaces(regular, 400));
+await writeFile(join(distDir, 'portal.css'), portalCss + subsetFaces(emphasis, 600));
 await writeFile(join(distDir, 'study.mjs'), await readFile(join(rootDir, 'study.mjs'), 'utf8'), 'utf8');
 await writeFile(join(distDir, 'index.html'), homeV2Html, 'utf8');
 await writeFile(join(distDir, '404.html'), render404Page(), 'utf8');
