@@ -22,16 +22,19 @@
   font-display: swap;
 }
 
-/* Notara Clean Shell v2 — Claude Desktop & Obsidian Matte Design System Tokens
- * Iron Laws:
- * 1. Native Apple / CJK Optical Font Pair (-apple-system + SF Pro Text + PingFang SC) for UI chrome; Newsreader / Georgia + Songti SC for editorial display titles & assistant literary prose.
- * 2. CJK Minimum Floor >= 12.5px-14px: hierarchy comes from ink luminance (#F0EFEC vs #8A8984) & regular weight (400 vs 520), NEVER from shrinking Chinese into 11px ant text.
- * 3. De-Bordered Surfaces: pure neutral velvet carbon dark (#161616 / #191919 / #232322 / #2D2D2C) & crisp paper light (#F3F2EE / #FAF9F6 / #FFFFFF), ultra-faint hairlines, zero green hex.
- */
+/* Two static faces: Regular for prose, Medium mapped to our 600 emphasis.
+   A variable range on Regular would silently swallow Markdown emphasis. */
 @font-face {
   font-family: "Notara WenKai";
   src: url("/assets/fonts/wenkai.woff2") format("woff2");
-  font-weight: 300 700;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Notara WenKai";
+  src: url("/assets/fonts/wenkai-bold.woff2") format("woff2");
+  font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
@@ -45,14 +48,16 @@
 
   /* Authoritative Typography Stacks (Claude Desktop Native Optical Pairing) */
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", system-ui, sans-serif;
-  --font-serif: "Newsreader Variable", Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+  /* Vault Views serves the bundled CJK faces locally; system faces cover missing glyphs. */
+  --font-reading-sans: "Inter Variable", "Noto Sans SC", var(--font-sans);
+  --font-serif: "Newsreader Variable", "Noto Serif SC", Georgia, "Songti SC", "STSong", serif;
   --font-wenkai: "Notara WenKai", "Newsreader Variable", Georgia, "Kaiti SC", "STKaiti", "KaiTi", serif;
   --font-mono: "SF Mono", "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --ui-font: var(--font-wenkai);
   --display-font: var(--font-wenkai);
   --reading-font: var(--font-wenkai);
-  --chat-font: var(--font-wenkai);
+  --chat-font: var(--reading-font);
   --code-font: var(--font-mono);
   --mono-font: var(--font-mono);
 
@@ -65,6 +70,14 @@
   --fs-sm: calc(13.5px * var(--pa-ui-scale));
   --fs-md: calc(14px * var(--pa-ui-scale));
   --fs-lg: calc(15.5px * var(--pa-ui-scale));
+  --fs-heading: calc(18px * var(--pa-ui-scale));
+  --weight-emphasis: 600;
+  --ink-caption: color-mix(in srgb, var(--ink-2) 55%, var(--ink-3));
+  /* Content rows and nested lists, independent of control outlines. */
+  --list-rule: color-mix(in srgb, var(--ink-1) 16%, transparent);
+  --list-rule-faint: color-mix(in srgb, var(--ink-1) 11%, transparent);
+  /* Paint a straight bottom edge without rounding the line with the hover surface. */
+  --list-rule-edge: linear-gradient(var(--list-rule) 0 0) 0 0 1;
   --fs-xl: calc(24px * var(--pa-ui-scale));
   --fs-prose: calc(15.5px * var(--pa-reading-scale));
   --fs-chat: calc(15.5px * var(--pa-chat-scale));
@@ -177,6 +190,38 @@
   --shadow-card: none;
 }
 
+/* Wheat: white pages, warm margins, yellow reserved for marks and selection. */
+:root[data-theme-preset="wheat-paper"] {
+  --bg-rail: var(--notara-v2-bg-rail, #faf8f0);
+  --bg-subtle: var(--notara-v2-bg-subtle, #faf9f5);
+  --bg-muted: var(--notara-v2-bg-muted, #f3f0e8);
+  --bg-hover: rgb(121 87 16 / 6%);
+  --bg-active: rgb(121 87 16 / 11%);
+  --pill-bg: var(--bg-muted);
+  --ink-1: var(--notara-v2-ink-1, #282621);
+  --ink-2: var(--notara-v2-ink-2, #544f45);
+  --ink-3: var(--notara-v2-ink-3, #756f62);
+  --ink-4: var(--notara-v2-ink-4, #a8a192);
+  --accent: var(--notara-v2-accent, #80551b);
+  --accent-ink: var(--notara-v2-accent-ink, #624311);
+  --accent-soft: var(--notara-v2-accent-soft, #fff7df);
+  --accent-border: var(--notara-v2-accent-border, #dbb45b);
+  --wheat-mark: var(--notara-v2-accent, #db9c21);
+  --wheat-fill: #ffcf52;
+  --sel-bg: var(--notara-v2-accent-soft, #ffefba);
+  --sel-hover: var(--notara-v2-accent-soft, #ffe69c);
+  --sel-ink: var(--accent-ink);
+  --border-subtle: rgb(65 52 21 / 10%);
+  --border-strong: rgb(65 52 21 / 18%);
+  --border-focus: var(--accent-border);
+  --primary-bg: #36332c;
+  --primary-hover: #26231d;
+  --primary-ink: #fff;
+  --switch-on-bg: var(--accent);
+  --switch-on-thumb: #fff;
+  --shadow-dialog: 0 4px 8px #3629020a, 0 18px 64px #2c210421;
+}
+
 /* Campus: neutral stock and graphite; reserve colour for marks and controls. */
 :root[data-theme-preset="campus-notebook"] {
   --bg-rail: var(--notara-v2-bg-rail, #f1f1ed);
@@ -243,7 +288,7 @@
   --primary-ink: #fbf8f3;
 }
 
-/* Obsidian / Dark Theme — 3-Step Velvet Carbon Hierarchy (#141414 Rail / #191919 Chat / #1E1E1D Workbench) */
+/* Shared dark groundwork; imported presets keep their own palette. */
 :root[data-appearance="obsidian"] {
   color-scheme: dark;
   --bg-rail: var(--notara-v2-bg-rail, #141414);
@@ -293,7 +338,47 @@
   --chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a9994' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 
-/* Midnight shares the dark component treatments, not the charcoal palette. */
+/* Obsidian: black canvas, neutral layers, violet only for emphasis. */
+:root[data-appearance="obsidian"]:not([data-theme-preset]),
+:root[data-appearance="obsidian"][data-theme-preset="obsidian"] {
+  --bg-rail: var(--notara-v2-bg-rail, #101010);
+  --bg-app: var(--notara-v2-bg-app, #000000);
+  --bg-surface: var(--notara-v2-bg-surface, #000000);
+  --bg-workbench: var(--notara-v2-bg-workbench, var(--bg-surface));
+  --bg-elevated: var(--notara-v2-bg-elevated, #191919);
+  --bg-popover: var(--notara-v2-bg-popover, #1d1d1d);
+  --bg-subtle: var(--notara-v2-bg-subtle, #141414);
+  --bg-muted: var(--notara-v2-bg-muted, #242424);
+  --pill-bg: var(--bg-subtle);
+  --sel-bg: var(--accent-soft);
+  --sel-hover: color-mix(in srgb, var(--accent) 23%, transparent);
+  --sel-ink: var(--accent-ink);
+  --switch-on-bg: var(--primary-bg);
+  --switch-on-thumb: var(--primary-ink);
+  --bg-hover: rgb(255 255 255 / 7%);
+  --bg-active: rgb(255 255 255 / 12%);
+
+  --ink-1: var(--notara-v2-ink-1, #f2f2f2);
+  --ink-2: var(--notara-v2-ink-2, #c2c2c2);
+  --ink-3: var(--notara-v2-ink-3, #a3a3a3);
+  --ink-4: var(--notara-v2-ink-4, #787878);
+
+  --border-subtle: rgb(255 255 255 / 10%);
+  --border-strong: rgb(255 255 255 / 18%);
+  --border-focus: color-mix(in srgb, var(--accent) 76%, var(--bg-surface));
+
+  --obsidian-lilac: #bca7fa;
+  --accent: var(--notara-v2-accent, var(--obsidian-lilac));
+  --accent-soft: var(--notara-v2-accent-soft, color-mix(in srgb, var(--accent) 16%, transparent));
+  --accent-border: var(--notara-v2-accent-border, color-mix(in srgb, var(--accent) 34%, transparent));
+  --accent-ink: var(--notara-v2-accent-ink, #cebcff);
+  --primary-bg: var(--obsidian-lilac);
+  --primary-hover: #cebcff;
+  --primary-ink: #000000;
+  --chevron-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a3a3a3' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Midnight keeps its blue palette separate from Obsidian. */
 :root[data-appearance="obsidian"][data-theme-preset="midnight-slate"] {
   color-scheme: dark;
   --bg-rail: var(--notara-v2-bg-rail, #0e121b);
@@ -351,11 +436,10 @@
 :root[data-ui-font="system"] { --ui-font: var(--font-sans); --display-font: var(--font-sans); }
 :root[data-ui-font="serif"] { --ui-font: var(--font-serif); --display-font: var(--font-serif); }
 :root[data-ui-font="wenkai"] { --ui-font: var(--font-wenkai); --display-font: var(--font-wenkai); }
-:root[data-reading-font="sans"] { --reading-font: var(--font-sans); --chat-font: var(--font-sans); }
-:root[data-reading-font="serif"] { --reading-font: var(--font-serif); --chat-font: var(--font-serif); }
-:root[data-reading-font="wenkai"] { --reading-font: var(--font-wenkai); --chat-font: var(--font-wenkai); }
-:root[data-chat-font="sans"] { --chat-font: var(--font-sans); }
-:root[data-chat-font="reading"] { --chat-font: var(--reading-font); }
+:root[data-reading-font="sans"] { --reading-font: var(--font-reading-sans); }
+:root[data-reading-font="serif"] { --reading-font: var(--font-serif); }
+:root[data-reading-font="wenkai"] { --reading-font: var(--font-wenkai); }
+:root[data-chat-font="sans"] { --chat-font: var(--font-reading-sans); }
 :root[data-chat-font="serif"] { --chat-font: var(--font-serif); }
 :root[data-chat-font="wenkai"] { --chat-font: var(--font-wenkai); }
 :root[data-ui-font-scale="compact"] { --pa-ui-scale: 0.95; }

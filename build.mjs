@@ -45,36 +45,67 @@ const MAC_INSTALLER_SIZE_LABEL = '约 383 MB';
 const MAC_INSTALLER_URL =
   'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.20/Notara-PersonalAgent-0.1.0-preview.20-arm64.dmg';
 
-function pageShell({ title, description, currentPath, body, appPage = false }) {
-  const isFeatures = currentPath === '/features/' || currentPath.startsWith('/features');
-  const isGuide = currentPath === '/guide/' || currentPath === '/install/';
-  const isLetters = currentPath === '/letters/';
+// The same pre-paint script, identity and controls serve both the landing page
+// and the static guides. The interactive home tabs keep their local handlers.
+const appearance = await readFile(join(rootDir, 'appearance.js'), 'utf8');
+const siteHead = `<meta name="theme-color" content="#f7f4ee">
+  <script>${appearance}</script>`;
+const lamp = `<button type="button" class="lamp-btn" id="themeBtn">
+  <span class="lamp-dot"></span>
+  <svg class="lamp-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="lamp-day" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+    <g class="lamp-night"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+  </svg>
+  <span id="themeText"><span class="lamp-day">关灯看星图</span><span class="lamp-night">开灯回白天</span></span>
+</button>`;
 
-  const headerHtml = appPage
-    ? ''
-    : `<header class="masthead">
-        <div class="wrap masthead-inner">
-          <a class="brand" href="/" ${currentPath === '/' ? 'aria-current="page"' : ''}>
-            ${mark}
-            <span>Notara</span>
-          </a>
-          <nav class="nav" aria-label="主导航">
-            <a class="nav-hide-sm" href="/#s-files">知识图谱</a>
-            <a class="nav-hide-sm" href="/#s-flow">智能体框架</a>
-            <a class="nav-hide-sm" href="/#s-class">学习模式</a>
-            <a href="/features/" ${isFeatures ? 'aria-current="page"' : ''}>功能说明</a>
-            <a href="/letters/" ${isLetters ? 'aria-current="page"' : ''}>公开信</a>
-            <a class="nav-cta" href="/guide/" ${isGuide ? 'aria-current="page"' : ''}>桌面版</a>
-          </nav>
-        </div>
-      </header>`;
+function masthead({ home = false, guide = false, links = '' } = {}) {
+  const tabs = home
+    ? `<button type="button" class="page-tab active" data-page="home" id="tabHome">首页</button>
+       <button type="button" class="page-tab" data-page="customize" id="tabCustomize"><span class="page-tab-dot"></span>自定义</button>`
+    : `<a class="page-tab" href="/">首页</a>
+       <a class="page-tab" href="/#customize"><span class="page-tab-dot"></span>自定义</a>`;
+  const sections = home
+    ? `<a href="#s-files" data-home-anchor="#s-files">知识图谱</a>
+       <a href="#s-flow" data-home-anchor="#s-flow">智能体框架</a>
+       <a href="#s-class" data-home-anchor="#s-class">学习模式</a>
+       <a href="#s-review" data-home-anchor="#s-review">长期记忆</a>`
+    : links;
+  return `<header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="${home ? '#top' : '/'}" id="brandHomeLink" aria-label="Notara 首页">${mark}<span>Notara</span></a>
+      <nav class="nav" aria-label="主导航">
+        <div class="page-switch">${tabs}</div>
+        <div class="nav-anchors" id="homeAnchors">${sections}</div>
+      </nav>
+      <div class="nav-right">
+        ${lamp}
+        <a class="btn-primary btn-sm" href="${home || guide ? '#download' : '/guide/#download'}"
+          ${home ? 'data-home-anchor="#download"' : ''}>下载<span class="desktop-label">桌面端</span></a>
+      </div>
+    </div>
+  </header>`;
+}
+
+function pageShell({ title, description, currentPath, body, appPage = false }) {
+  const guide = currentPath === '/guide/' || currentPath === '/install/';
+  const links = [['/features/', '功能说明'], ['/code-video/', '代码微课'], ['/letters/', '公开信']]
+    .map(([path, label]) => `<a href="${path}"${path === currentPath ? ' aria-current="page"' : ''}>${label}</a>`)
+    .join('');
+  const headerHtml = appPage ? '' : masthead({ guide, links });
 
   const footerHtml = appPage
     ? ''
-    : `<footer class="colophon">
-        <div class="wrap colophon-inner">
-          <span>Notara · 以“人”为镜，可以明得失。</span>
-          <div class="colophon-links">
+    : `<footer>
+        <div class="wrap footer-inner">
+          <span>Notara · 致所有自学者的教育智能体框架 · 以“人”为镜，可以明得失。</span>
+          <div class="footer-links">
+            <a href="/#s-files">知识图谱</a>
+            <a href="/#s-flow">智能体框架</a>
+            <a href="/#s-class">学习模式</a>
+            <a href="/#s-review">长期记忆</a>
+          </div>
+          <div class="footer-links">
             <a href="/features/">功能与使用说明</a>
             <a href="/code-video/">代码视频微课</a>
             <a href="/feeds/open-labs/catalog.json">公开课程包目录</a>
@@ -89,7 +120,7 @@ function pageShell({ title, description, currentPath, body, appPage = false }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ece7dc">
+  ${siteHead}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta property="og:type" content="website">
@@ -98,6 +129,7 @@ function pageShell({ title, description, currentPath, body, appPage = false }) {
   <link rel="icon" href="${notaraFaviconHref}">
   <link rel="stylesheet" href="/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="/pa-themes.css">
+  <link rel="stylesheet" href="/site.css">
   <link rel="stylesheet" href="/portal.css">
 </head>
 <body>
@@ -559,7 +591,8 @@ function renderLessonPage(lesson, currentPath) {
           <span style="opacity:0.4;">|</span>
           <span>真实书房样课：${esc(lesson.title)}</span>
         </div>
-        <div style="display:flex;align-items:center;gap:16px;">
+        <div class="lesson-nav">
+          ${lamp}
           <a href="${esc(pathFor(nextLesson))}">下一课：${esc(nextLesson.title)} →</a>
         </div>
       </div>
@@ -592,37 +625,26 @@ function openCourseBundleHref(item) {
 function renderGuide(currentPath, catalogItems) {
   const body = `
     <div class="wrap">
-      <header class="page-header">
-        <p class="section-rubric">Beta 8 修订版 · v0.1.0-preview.20</p>
-        <h1>下载 Notara 桌面版</h1>
-        <p>
-          「课程统筹」现在会结合几节课的实际作答，和你一起判断接下来该学什么。
-        </p>
-        <div style="margin-top:16px;">
-          <a class="btn-quiet" href="/features/">先看图文功能与上手说明 →</a>
-        </div>
-      </header>
-
       <section id="download">
-        <p id="beta8-upgrade" style="margin:28px 0 0;line-height:1.8;">
-          <strong>已安装 Beta 8（v0.1.0-preview.19）？</strong>在「设置 → 通用 → 运行环境与版本」检查更新，下载约 10 MB 的热更新，重启应用即可，无需重装。
-        </p>
-        <p style="margin:8px 0 0;line-height:1.8;">
-          首次安装或使用更早的版本，请下载下方安装包，内置同样的学科导师改进。覆盖安装前请退出 Notara，原学习集和课堂记录会保留。
-        </p>
+        <header class="page-header download-intro">
+          <p class="section-rubric">Beta 8 修订版 · v0.1.0-preview.20</p>
+          <h1>下载 <span>Notara</span> 桌面版</h1>
+          <p>学科导师会结合每次课堂的作答，和你一起判断接下来该学什么。<a class="inline-link" href="/features/">查看功能 →</a></p>
+          <p id="beta8-upgrade"><strong>已安装 Beta 8（v0.1.0-preview.19）？</strong>在「设置 → 通用 → 运行环境与版本」检查更新，下载约 10 MB 的热更新，重启应用即可，无需重装。</p>
+        </header>
         <div class="download-grid">
-          <div class="download-card download-card--featured">
+          <div class="download-card">
             <span class="download-card-tag">Windows 10 / 11 · x64</span>
-            <h2>Windows 版</h2>
+            <h2><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8M2 8h20M8 8v9"/></svg>Windows 版</h2>
             <p>运行安装程序，沿用原安装位置和 Windows 默认临时目录。覆盖安装可能需要十余分钟。</p>
             <div class="download-card-actions">
               <a class="btn-primary" href="${WIN_INSTALLER_URL}" rel="noopener" data-download-win>下载 Windows 版（${WIN_INSTALLER_SIZE_LABEL}）</a>
             </div>
           </div>
 
-          <div class="download-card download-card--featured">
+          <div class="download-card">
             <span class="download-card-tag">macOS 13 及以上 · Apple Silicon</span>
-            <h2>Mac 版</h2>
+            <h2><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="16" height="12" rx="1.6"/><path d="M4 16l-2.5 3a1 1 0 0 0 1 1h19a1 1 0 0 0 1-1L20 16M10 6h4"/></svg>Mac 版</h2>
             <p>打开磁盘映像，将 Notara 拖入「应用程序」。使用 Intel Mac 的同学可以先<a href="/first-lesson/" style="color:var(--umber-deep);text-decoration:underline;">体验在线样课</a>。</p>
             <div class="download-card-actions">
               <a class="btn-primary" href="${MAC_INSTALLER_URL}" rel="noopener" data-download-mac>下载 macOS 版（${MAC_INSTALLER_SIZE_LABEL}）</a>
@@ -630,7 +652,11 @@ function renderGuide(currentPath, catalogItems) {
           </div>
         </div>
 
-        <div class="install-notes-sheet" style="margin-bottom:24px;">
+        <div class="upgrade-advice">
+          <p>首次安装或使用更早的版本，请选上方安装包，内置同样的学科导师改进。覆盖安装前请退出 Notara，原学习集和课堂记录会保留。</p>
+        </div>
+
+        <div class="install-notes-sheet">
           <div class="install-notes-head">
             <h3>Beta 8 修订版有哪些变化？</h3>
             <a class="btn-quiet" href="${DESKTOP_RELEASE_PAGE_URL}" target="_blank" rel="noopener">完整发布说明 ↗</a>
@@ -725,10 +751,10 @@ function renderFeaturesPage() {
   const body = `
     <div class="wrap">
       <header class="page-header">
-        <p class="section-rubric">功能与使用说明 · Beta 7</p>
-        <h1>Notara 桌面端功能与日常使用指南。</h1>
+        <p class="section-rubric">功能与使用说明 · Beta 8</p>
+        <h1>Notara 桌面端使用指南</h1>
         <p>
-          结合桌面端实景截图，逐项说明「个人学习助手」平时如何替你整理资料、安排互动课堂与跟踪复习进度。无论是初次上手配置，还是查看具体功能的操作方式，都可以在下方按章节直接查阅。
+          从整理讲义、进入课堂到安排复习，按你想做的事查阅操作步骤和界面截图。
         </p>
         <nav class="features-toc" aria-label="功能说明章节导航">
           <a href="#feat-modes">1. 个人学习助手（记底细与调度）</a>
@@ -894,7 +920,7 @@ function renderFeaturesPage() {
           <p>下载对应系统的安装包后五分钟内即可完成模型配置开始使用；如果暂时不便安装，也可以先免登录打开网页端 1:1 实景课堂体验完整交互。</p>
         </div>
         <div class="feature-cta-actions">
-          <a class="btn-primary" href="/guide/#download">前往下载 Beta 7 安装包</a>
+          <a class="btn-primary" href="/guide/#download">下载 Beta 8 修订版</a>
           <a class="btn-quiet" href="/first-lesson/">免登录试一课实景课堂 →</a>
         </div>
       </section>
@@ -903,7 +929,7 @@ function renderFeaturesPage() {
 
   return pageShell({
     title: '功能与使用说明 · Notara',
-    description: '围绕个人学习助手、互动课堂与智能笔记本的 Notara Beta 7 桌面端图文使用指南：资料合并、分步讲解、动态微课、交互白板、间隔复习课与日常六大问题对照。',
+    description: '围绕个人学习助手、互动课堂与智能笔记本的 Notara Beta 8 桌面端图文使用指南：资料合并、分步讲解、动态微课、交互白板、间隔复习课与日常六大问题对照。',
     currentPath: '/features/',
     body,
   });
@@ -934,12 +960,12 @@ function renderCodeVideoPage(catalogItems) {
           <a href="${openCourseBundleHref(meta)}" style="color:var(--accent);text-decoration:underline;">查看课程包原始文件 ↗</a>
         </div>
       </div>
-      <div style="border:1px solid rgba(92,76,58,0.22);border-radius:8px;overflow:hidden;background:#f6f1e6;box-shadow:0 8px 26px rgba(44,39,34,0.06);">
+      <div class="demo-frame">
         <iframe
           src="/code-video/demos/${releasedDemoSlugs[meta.id]}.html"
           title="${esc(meta.title)}"
           sandbox="allow-scripts"
-          style="display:block;width:100%;height:472px;border:0;background:#f6f1e6;"
+          style="display:block;width:100%;height:472px;border:0;"
           loading="eager"
         ></iframe>
       </div>
@@ -949,15 +975,15 @@ function renderCodeVideoPage(catalogItems) {
   const body = `
     <div class="wrap">
       <header class="page-header">
-        <p class="section-rubric">公开免费微课源 · 可动手调参的代码视频</p>
-        <h1>你看得到动态变化、AI 也看得清你操作的<span class="nowrap">互动微课。</span></h1>
+        <p class="section-rubric">免费样课 · 代码视频</p>
+        <h1>动手调参数，看图形怎么变</h1>
         <p>
-          传统录播网课是录死的一段视频：看课时没法自己动手改条件试一试，按下暂停问 AI 时，对方也看不到画面此刻停在什么状态；普通对话框里挂的小插件同样往往与聊天脱节。下面这几节公开微课直接用代码实时画出每一帧动画：看课时你可以随时暂停、亲手拖动滑块改数值，直观看到图形和临界点怎么变；你在哪一帧停住、把参数调成了多少，桌面书房里的老师在后台都能直接看懂，不用截图打字解释就能顺着当前画面给你讲明白。已安装 Notara 桌面端的同学，可在「我的书房」浏览随包内置课程、在课程目录按需点击「刷新外部源」拉取已启用的公开微课源，或在新建学习集时直接导入本地课程包（<code>.notara-pack.zip</code> / <code>.notara-pack.json</code>）；后续增量合入不会覆盖原有的个人笔记与复习记录。
+          随时暂停，拖动滑块，观察图形经过临界点时的变化。在桌面端提问时，老师能看到你停在哪一帧、选了哪些参数，可以直接接着讲。
         </p>
-        <div style="margin-top:18px;padding:12px 16px;border-radius:10px;border:1px solid var(--rule-strong);background:var(--paper-sheet);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-          <div style="min-width:0;font-size:13px;">
-            <strong style="display:block;margin-bottom:3px;color:var(--ink);">桌面端获取方式（当前内测路径）：</strong>
-            <span style="color:var(--ink-secondary);line-height:1.6;">在「我的书房」直接浏览内置课程或点击「刷新外部源」按需拉取已启用外部源；也可通过「新建或导入学习集 → 导入学习集包」加载本地 <code>.zip</code> / <code>.notara-pack.json</code>。</span>
+        <div class="demo-source">
+          <div>
+            <strong>在桌面端学习</strong>
+            <p>在「我的书房」浏览内置课，或点击「刷新外部源」获取已启用的课程。已下载 <code>.notara-pack.zip</code> 或 <code>.notara-pack.json</code>？选择「新建或导入学习集 → 导入学习集包」。</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a class="btn-quiet" href="/feeds/open-labs/catalog.json">查看课程目录清单 ↗</a>
@@ -1005,8 +1031,8 @@ function renderLettersPage() {
   const body = `
     <div class="wrap">
       <header class="page-header">
-        <p class="section-rubric">公开信 · 致不同阶段的自学者</p>
-        <h1>无论你正坐在教室、宿舍，还是下班后的台灯前。</h1>
+        <p class="section-rubric">Notara · 公开信</p>
+        <h1>写给自学者的三封信</h1>
         <p>
           写给正在题海里寻找出路的中学生、独自直面硬核专业课的大学生，以及离开考场后依然不愿放弃深度思考的终身学习者。
         </p>
@@ -1077,7 +1103,7 @@ if (isStandalone) {
 `;
   const scopedPaThemes = `${rawV2Tokens}\n${v2PortalBridge}\n${rawReplicaLayout}`
     .replace(/html,\s*body,\s*#root\s*\{/g, '.pa-fullscreen-app-lock {')
-    .replaceAll('/notara/personal-agent/fonts/wenkai.woff2', '/assets/fonts/wenkai.woff2')
+    .replaceAll('/notara/personal-agent/fonts/', '/assets/fonts/')
     .replaceAll('../assets/fonts/', '/assets/fonts/');
   await writeFile(join(distDir, 'pa-themes.css'), scopedPaThemes, 'utf8');
 }
@@ -1089,10 +1115,9 @@ const variableFontSrcDir = isStandalone
   ? join(vendorAssetsDir, 'fonts')
   : join(repoRoot, 'notara-core/plugins/client-kit/src/assets/fonts');
 await mkdir(join(distDir, 'assets/fonts'), { recursive: true });
-await writeFile(
-  join(distDir, 'assets/fonts/wenkai.woff2'),
-  await readFile(join(fontSrcDir, 'wenkai.woff2'))
-);
+for (const font of ['wenkai.woff2', 'wenkai-bold.woff2']) {
+  await writeFile(join(distDir, 'assets/fonts', font), await readFile(join(fontSrcDir, font)));
+}
 await writeFile(
   join(distDir, 'assets/fonts/wenkai-license.txt'),
   await readFile(join(fontSrcDir, 'wenkai-license.txt'))
@@ -1165,12 +1190,16 @@ const openFeedItems = await copyReleasedCourses(distDir);
 
 // 5. Write portal CSS, study JS & all static HTML routes
 const homeV2Html = (await readFile(join(rootDir, 'home-v2.html'), 'utf8'))
+  .replace('__SITE_HEAD__', () => siteHead + '\n  <link rel="stylesheet" href="/site.css">')
+  .replace('__SITE_HEADER__', () => masthead({ home: true }))
   .replaceAll('__MAC_INSTALLER_URL__', MAC_INSTALLER_URL)
   .replaceAll('__WIN_INSTALLER_URL__', WIN_INSTALLER_URL)
   .replaceAll('__MAC_INSTALLER_SIZE_LABEL__', MAC_INSTALLER_SIZE_LABEL)
   .replaceAll('__WIN_INSTALLER_SIZE_LABEL__', WIN_INSTALLER_SIZE_LABEL)
   .replaceAll('__DESKTOP_RELEASE_PAGE_URL__', DESKTOP_RELEASE_PAGE_URL);
-await writeFile(join(distDir, 'portal.css'), await readFile(join(rootDir, 'portal.css'), 'utf8'), 'utf8');
+for (const stylesheet of ['site.css', 'portal.css']) {
+  await writeFile(join(distDir, stylesheet), await readFile(join(rootDir, stylesheet)));
+}
 await writeFile(join(distDir, 'study.mjs'), await readFile(join(rootDir, 'study.mjs'), 'utf8'), 'utf8');
 await writeFile(join(distDir, 'index.html'), homeV2Html, 'utf8');
 await writeFile(join(distDir, '404.html'), render404Page(), 'utf8');
