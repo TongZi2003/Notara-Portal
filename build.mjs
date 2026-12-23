@@ -35,15 +35,17 @@ const vendorAssetsDir = join(rootDir, 'vendor-assets');
 const isStandalone = existsSync(vendorAssetsDir);
 const distDir = join(rootDir, 'dist');
 
-const WIN_INSTALLER_SIZE_LABEL = '约 462 MB';
+const DESKTOP_VERSION = '0.1.0-preview.22';
+const DESKTOP_RELEASES_URL = 'https://github.com/TongZi2003/Notara-Desktop-Releases/releases';
+const WIN_INSTALLER_SIZE_LABEL = '';
 const WIN_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.21/Notara-PersonalAgent-0.1.0-preview.21-x64-Setup.exe';
+  `${DESKTOP_RELEASES_URL}/download/v${DESKTOP_VERSION}/Notara-PersonalAgent-${DESKTOP_VERSION}-x64-Setup.exe`;
 const DESKTOP_RELEASE_PAGE_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/tag/v0.1.0-preview.21';
+  `${DESKTOP_RELEASES_URL}/tag/v${DESKTOP_VERSION}`;
 const DESKTOP_ISSUES_URL = 'https://github.com/TongZi2003/Notara-Desktop-Releases/issues';
-const MAC_INSTALLER_SIZE_LABEL = '约 383 MB';
+const MAC_INSTALLER_SIZE_LABEL = '（约 383 MB）';
 const MAC_INSTALLER_URL =
-  'https://github.com/TongZi2003/Notara-Desktop-Releases/releases/download/v0.1.0-preview.21/Notara-PersonalAgent-0.1.0-preview.21-arm64.dmg';
+  `${DESKTOP_RELEASES_URL}/download/v${DESKTOP_VERSION}/Notara-PersonalAgent-${DESKTOP_VERSION}-arm64.dmg`;
 
 // The same pre-paint script, identity and controls serve both the landing page
 // and the static guides. The interactive home tabs keep their local handlers.
@@ -628,9 +630,9 @@ function renderGuide(currentPath, catalogItems) {
     <div class="wrap">
       <section id="download">
         <header class="page-header download-intro">
-          <p class="section-rubric">Beta 8 · 复习更新 · v0.1.0-preview.21</p>
+          <p class="section-rubric">Beta 8 · v${DESKTOP_VERSION}</p>
           <h1>下载 <span>Notara</span> 桌面版</h1>
-          <p>在「计划 → 复习」里，分开看上次怎么做的、下次什么时候复习。<a class="inline-link" href="/features/">查看功能 →</a></p>
+          <p>图谱按先修关系分层，切回课堂也能接着读。<a class="inline-link" href="/features/">查看功能 →</a></p>
           <p id="beta8-upgrade"><strong>已安装 Notara？</strong>更新到此版需要新的安装包。请先退出 Notara，再覆盖安装。</p>
         </header>
         <div class="download-grid">
@@ -639,7 +641,7 @@ function renderGuide(currentPath, catalogItems) {
             <h2><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M8 21h8M2 8h20M8 8v9"/></svg>Windows 版</h2>
             <p>运行安装程序，沿用原安装位置和 Windows 默认临时目录。覆盖安装可能需要十余分钟。</p>
             <div class="download-card-actions">
-              <a class="btn-primary" href="${WIN_INSTALLER_URL}" rel="noopener" data-download-win>下载 Windows 版（${WIN_INSTALLER_SIZE_LABEL}）</a>
+              <a class="btn-primary" href="${WIN_INSTALLER_URL}" rel="noopener" data-download-win>下载 Windows 版${WIN_INSTALLER_SIZE_LABEL}</a>
             </div>
           </div>
 
@@ -648,7 +650,7 @@ function renderGuide(currentPath, catalogItems) {
             <h2><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="16" height="12" rx="1.6"/><path d="M4 16l-2.5 3a1 1 0 0 0 1 1h19a1 1 0 0 0 1-1L20 16M10 6h4"/></svg>Mac 版</h2>
             <p>打开磁盘映像，将 Notara 拖入「应用程序」。使用 Intel Mac 的同学可以先<a href="/first-lesson/" style="color:var(--umber-deep);text-decoration:underline;">体验在线样课</a>。</p>
             <div class="download-card-actions">
-              <a class="btn-primary" href="${MAC_INSTALLER_URL}" rel="noopener" data-download-mac>下载 macOS 版（${MAC_INSTALLER_SIZE_LABEL}）</a>
+              <a class="btn-primary" href="${MAC_INSTALLER_URL}" rel="noopener" data-download-mac>下载 macOS 版${MAC_INSTALLER_SIZE_LABEL}</a>
             </div>
           </div>
         </div>
@@ -659,21 +661,21 @@ function renderGuide(currentPath, catalogItems) {
 
         <div class="install-notes-sheet">
           <div class="install-notes-head">
-            <h3>这次复习有哪些变化？</h3>
+            <h3>图谱与对话，这次更新了什么？</h3>
             <a class="btn-quiet" href="${DESKTOP_RELEASE_PAGE_URL}" target="_blank" rel="noopener">完整发布说明 ↗</a>
           </div>
           <div class="install-notes-grid">
             <div class="install-note-item">
-              <h4>看清上次是怎么做的</h4>
-              <p>题卡分别显示独立做对、提示后做对或讲解后完成，下次复习日期另列。</p>
+              <h4>按先修关系看图谱</h4>
+              <p>知识卡和方法卡从基础到进阶排列。选中一张卡片，还能查看它和其他卡片的联系。</p>
             </div>
             <div class="install-note-item">
-              <h4>先刷到期卡，也能整章自测</h4>
-              <p>默认只刷已到期的卡；想提前练，可以按章自测，或切到「全部」查看未到期和未排期的卡。</p>
+              <h4>切换课堂，保留草稿</h4>
+              <p>侧栏切换对话时，各自的草稿留在原对话里。</p>
             </div>
             <div class="install-note-item">
-              <h4>课堂作答接到复习</h4>
-              <p>老师课后按实际作答逐题登记。未做或还需核实的题，不会被当成做错，也不会改动原排期。</p>
+              <h4>切回原对话，接着读</h4>
+              <p>回到刚读过的课堂时，可以从上次读到的位置继续。</p>
             </div>
           </div>
         </div>
