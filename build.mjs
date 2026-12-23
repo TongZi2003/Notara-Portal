@@ -37,7 +37,7 @@ const distDir = join(rootDir, 'dist');
 
 const DESKTOP_VERSION = '0.1.0-preview.22';
 const DESKTOP_RELEASES_URL = 'https://github.com/TongZi2003/Notara-Desktop-Releases/releases';
-const WIN_INSTALLER_SIZE_LABEL = '';
+const WIN_INSTALLER_SIZE_LABEL = '（约 462 MB）';
 const WIN_INSTALLER_URL =
   `${DESKTOP_RELEASES_URL}/download/v${DESKTOP_VERSION}/Notara-PersonalAgent-${DESKTOP_VERSION}-x64-Setup.exe`;
 const DESKTOP_RELEASE_PAGE_URL =
